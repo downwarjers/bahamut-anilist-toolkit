@@ -10,7 +10,6 @@ venv/
 
 # Node.js / pnpm
 node_modules/
-bahamut-anime-to-anilist-sync/bahamut-sync/dist/
 
 # Logs & temp
 *.log

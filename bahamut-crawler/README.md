@@ -30,6 +30,7 @@
 所有輸入與輸出資料集中管理於 `bahamut-crawler/data/`：
 - `data/input/`：放置外部匯入或手動提供的基底 `anime-data.json` 與 `crawler_state.json`。
 - `data/output/`：集中輸出 `anime-data.json`、`crawler_state.json`、`unmatched.json` 與 `archive/`。所有輸出 JSON 均會依 ID／集數從小到大排序，方便後續比對與合併。
+- **與使用者腳本的關係**：本工具輸出的 `data/output/anime-data.json` 是**爬蟲基底層**；在 GitHub Actions（`weekly-crawler.yml`）中會自動透過 `scripts/build_db.py` 將它與人工修正層 `bahamut-anime-to-anilist-sync/data/manual-overrides.json` 合併，產出給所有使用者腳本讀取的最終發佈檔 `bahamut-anime-to-anilist-sync/data/anime-info.json`。
 - `--base-source`：`auto`（預設，若 `data/input/` 有檔案則優先讀取，否則接續 `data/output/`）、`input` 或 `output`。
 
 `config.json` 主要欄位：

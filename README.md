@@ -10,21 +10,37 @@
 | [`bahamut-crawler/`](./bahamut-crawler/) | Python 自動化爬蟲，支援 `latest` 增量掃描新上架與連載中作品，比對 AniList / MAL / Syoboi 並產生有序的 `anime-data.json`。 |
 | [`anime-info-merge/`](./anime-info-merge/) | 純本機、零依賴的視覺化 HTML JSON 合併工具（`merge.html`），作為離線檢查與手動合併備援。 |
 
+### 快速安裝 Userscript
+
+已打包好的腳本位於 `bahamut-anime-to-anilist-sync/bahamut-sync/dist/bahamut-anime-to-anilist-sync.user.js`，可直接透過 Tampermonkey / Violentmonkey 安裝：
+
+- [點此安裝 `bahamut-anime-to-anilist-sync.user.js`](https://raw.githubusercontent.com/downwarjers/bahamut-anilist-toolkit/main/bahamut-anime-to-anilist-sync/bahamut-sync/dist/bahamut-anime-to-anilist-sync.user.js)
+
 ## 自動化資料架構
 
-本專案採用**雙層資料架構**，將爬蟲產出與維護者手動修正分離，徹底避免頻繁修改大型 JSON 的 Git 合併衝突：
+本專案採用**雙層資料架構**，將「爬蟲自動抓到的資料」與「維護者手動修正」分離管理，再透過 [`bahamut-crawler/scripts/build_db.py`](./bahamut-crawler/scripts/build_db.py) 語意合併成最終對外發佈的 `anime-info.json`。這樣既不會被爬蟲蓋掉人工修正，也能避免頻繁修改大型 JSON 的 Git 合併衝突。
+
+### 三個 JSON 檔案的角色與關係
+
+| 檔案路徑 | 層級角色 | 由誰更新 | 是否直接給腳本讀取 |
+| :--- | :--- | :--- | :--- |
+| `bahamut-crawler/data/output/anime-data.json` | **爬蟲基底層** | `weekly-crawler.yml` 每週自動更新（或本機執行爬蟲） | 否（作為合併來源之一） |
+| `bahamut-anime-to-anilist-sync/data/manual-overrides.json` | **人工修正層**（權重最高） | 維護者從腳本「一鍵回傳」觸發 `sync-override.yml` 更新 | 否（覆蓋爬蟲結果，避免被洗掉） |
+| `bahamut-anime-to-anilist-sync/data/anime-info.json` | **最終發佈層** | 上述**兩條路徑**最後都會自動執行 `build_db.py` 重新產生 | **是**（所有使用者腳本預設讀取此檔） |
 
 ```mermaid
 flowchart TD
-    C["crawler-data.json + crawler_state.json\n(每週增量爬蟲維護)"] --> B["scripts/build_db.py\n語意合併與排序"]
-    M["manual-overrides.json\n(維護者手動覆寫，權重最高)"] --> B
-    B --> OUT["bahamut-anime-to-anilist-sync/data/anime-info.json\n(公開供所有使用者腳本讀取)"]
+    C["bahamut-crawler/data/output/anime-data.json\n(爬蟲基底層)"] --> B["scripts/build_db.py\n語意合併與排序"]
+    M["bahamut-anime-to-anilist-sync/data/manual-overrides.json\n(人工修正層，權重最高)"] --> B
+    B --> OUT["bahamut-anime-to-anilist-sync/data/anime-info.json\n(最終發佈層：公開供所有使用者腳本讀取)"]
 
-    US["bahamut-sync 維護者模式\n(本地 GM_setValue PAT)"] -->|repository_dispatch| SYNC["sync-override.yml\n直推 main"]
+    US["bahamut-sync 維護者模式\n(本地 GM_setValue PAT)"] -->|repository_dispatch| SYNC["sync-override.yml\n合併並重建後直推 main"]
     SYNC --> M
+    SYNC --> OUT
 
     CRON["weekly-crawler.yml\n(每週一 04:00 UTC+8)"] --> C
-    CRON -->|單一滾動 PR + Markdown 摘要| PR["bot/crawler-update → main"]
+    CRON -->|合併並重建後開單一滾動 PR| PR["bot/crawler-update → main"]
+    PR -->|"人工確認摘要後 Merge"| OUT
 ```
 
 - **一般使用者**：腳本預設直接讀取公開的 `anime-info.json`，並可自行調整瀏覽器本地快取；原始碼中**不包含任何金鑰**，也不具備寫入雲端權限。
