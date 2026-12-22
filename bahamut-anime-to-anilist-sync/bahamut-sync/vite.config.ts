@@ -13,7 +13,7 @@ export default defineConfig({
           'zh-TW': '巴哈姆特動畫瘋同步到 AniList',
           'zh-CN': '巴哈姆特动画疯同步到 AniList',
         },
-        namespace: 'https://github.com/downwarjers/WebTweaks',
+        namespace: 'https://github.com/downwarjers/bahamut-anilist-toolkit',
         version: '8.0.0',
         description: {
           '': '巴哈姆特動畫瘋同步到 AniList。支援系列設定、自動計算集數、自動日期匹配、深色模式UI、Mapping DB 對照表',

@@ -125,7 +125,7 @@ def parse_season_sections_from_html(
 def parse_episode_items_from_html(html: str) -> tuple[list[PageEpisodeItem], int | None, float | None]:
     """Parse episode list, bahaId, and title episode fallback from animeVideo.php HTML.
 
-    Mirrors EpisodeCalculator.getEpisodeList() and App.getAcgLink() in the userscript.
+    Mirrors bahaPageAdapter.ts and episodeParser.ts in bahamut-anime-to-anilist-sync/bahamut-sync/src/.
     """
     soup = BeautifulSoup(html, "lxml")
 

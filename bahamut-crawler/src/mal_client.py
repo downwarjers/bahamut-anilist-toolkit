@@ -24,7 +24,7 @@ DEFAULT_HEADERS = {
 def parse_syoboi_tid_from_mal_html(html: str) -> int | None:
     """Extract Syoboi TID from MyAnimeList anime page HTML.
 
-    Mirrors MALAPI.fetchSyoboiTid() in bahamut/src/api/mal.ts.
+    Mirrors MalClient.fetchSyoboiTid() in bahamut-anime-to-anilist-sync/bahamut-sync/src/infra/api/malClient.ts.
     """
     soup = BeautifulSoup(html, "lxml")
     syoboi_el = soup.select_one('a[href*="cal.syoboi.jp/tid/"]')

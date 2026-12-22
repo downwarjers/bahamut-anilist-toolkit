@@ -1,4 +1,4 @@
-# Bahamut Anime to AniList Sync (v2 Architecture)
+# Bahamut Anime to AniList Sync
 
 巴哈姆特動畫瘋同步到 AniList 的 Userscript（Preact + `@preact/signals` + Valibot + TypeScript + Vite + `vite-plugin-monkey`）。
 
