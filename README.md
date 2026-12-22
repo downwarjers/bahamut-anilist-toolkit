@@ -10,11 +10,10 @@
 | [`bahamut-crawler/`](./bahamut-crawler/) | Python 自動化爬蟲，支援 `latest` 增量掃描新上架與連載中作品，比對 AniList / MAL / Syoboi 並產生有序的 `anime-data.json`。 |
 | [`anime-info-merge/`](./anime-info-merge/) | 純本機、零依賴的視覺化 HTML JSON 合併工具（`merge.html`），作為離線檢查與手動合併備援。 |
 
-### 快速安裝 Userscript
+### 快速使用連結
 
-已打包好的腳本位於 `bahamut-anime-to-anilist-sync/bahamut-sync/dist/bahamut-anime-to-anilist-sync.user.js`，可直接透過 Tampermonkey / Violentmonkey 安裝：
-
-- [點此安裝 `bahamut-anime-to-anilist-sync.user.js`](https://raw.githubusercontent.com/downwarjers/bahamut-anilist-toolkit/main/bahamut-anime-to-anilist-sync/bahamut-sync/dist/bahamut-anime-to-anilist-sync.user.js)
+- **Userscript 一鍵安裝**：[安裝 `bahamut-anime-to-anilist-sync.user.js`](https://raw.githubusercontent.com/downwarjers/bahamut-anilist-toolkit/main/bahamut-anime-to-anilist-sync/bahamut-sync/dist/bahamut-anime-to-anilist-sync.user.js)（Tampermonkey / Violentmonkey）
+- **JSON 視覺化合併工具**：[線上開啟 `merge.html`](https://downwarjers.github.io/bahamut-anilist-toolkit/anime-info-merge/merge.html)（純瀏覽器本機運算，不會上傳資料）
 
 ## 自動化資料架構
 
@@ -50,8 +49,9 @@ flowchart TD
 
 - [`.github/workflows/weekly-crawler.yml`](./.github/workflows/weekly-crawler.yml)：每週定時執行 `latest` 增量爬蟲，並以單一滾動 PR (`bot/crawler-update`) 附上新增作品、集數更新與 `unmatched` 清單供確認後合併。亦支援手動觸發並指定 `mode`、`pages` 或 `sn`。
 - [`.github/workflows/sync-override.yml`](./.github/workflows/sync-override.yml)：接收來自腳本維護者模式的 `repository_dispatch` (`sync-manual-override`)，將手動修正合併進 `manual-overrides.json` 後重建 `anime-info.json` 並推送至 `main`。
-- [`.github/workflows/deploy-pages.yml`](./.github/workflows/deploy-pages.yml)：僅部署 [`anilist-auth.html`](./bahamut-anime-to-anilist-sync/anilist-auth.html) 至 GitHub Pages，供 AniList OAuth 一鍵授權作為 Redirect URL 使用：
-  - `https://downwarjers.github.io/bahamut-anilist-toolkit/anilist-auth.html`
+- [`.github/workflows/deploy-pages.yml`](./.github/workflows/deploy-pages.yml)：依 Repo 階層部署純靜態頁面至 GitHub Pages：
+  - AniList OAuth Redirect URL：`https://downwarjers.github.io/bahamut-anilist-toolkit/bahamut-anime-to-anilist-sync/anilist-auth.html`
+  - JSON 視覺化合併工具：`https://downwarjers.github.io/bahamut-anilist-toolkit/anime-info-merge/merge.html`
 
 ## 本機開發與測試
 

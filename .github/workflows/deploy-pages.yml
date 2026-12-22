@@ -1,10 +1,11 @@
-name: Deploy AniList Auth Page
+name: Deploy GitHub Pages
 
 on:
   push:
     branches: [main]
     paths:
       - 'bahamut-anime-to-anilist-sync/anilist-auth.html'
+      - 'anime-info-merge/merge.html'
       - '.github/workflows/deploy-pages.yml'
   workflow_dispatch:
 
@@ -29,8 +30,9 @@ jobs:
 
       - name: Prepare static site
         run: |
-          mkdir -p _site
-          cp bahamut-anime-to-anilist-sync/anilist-auth.html _site/anilist-auth.html
+          mkdir -p _site/bahamut-anime-to-anilist-sync _site/anime-info-merge
+          cp bahamut-anime-to-anilist-sync/anilist-auth.html _site/bahamut-anime-to-anilist-sync/anilist-auth.html
+          cp anime-info-merge/merge.html _site/anime-info-merge/merge.html
 
       - name: Setup Pages
         uses: actions/configure-pages@v5

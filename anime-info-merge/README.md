@@ -4,7 +4,7 @@
 
 ## 使用方式
 
-直接雙擊開啟 `merge.html`（不需安裝套件或啟動伺服器）：
+可選擇[線上開啟 `merge.html`（GitHub Pages）](https://downwarjers.github.io/bahamut-anilist-toolkit/anime-info-merge/merge.html)，或直接雙擊開啟本機 `merge.html`（不需安裝套件或啟動伺服器，全程在瀏覽器本機運算）：
 
 1. 左側載入雲端基底 `anime-data.json`（拖曳、選擇檔案或貼上 JSON）。
 2. 右側載入本地快取 `format.json`。
