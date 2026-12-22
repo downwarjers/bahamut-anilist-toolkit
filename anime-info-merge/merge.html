@@ -1,0 +1,1857 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bahamut Anime Data 視覺化合併工具</title>
+  <style>
+    :root {
+      --bg: #0f1117;
+      --surface: #181b24;
+      --surface-2: #202533;
+      --surface-3: #282e3f;
+      --border: #2f3649;
+      --text: #e6eaf2;
+      --text-muted: #98a2b3;
+      --accent: #38bdf8;
+      --accent-hover: #0ea5e9;
+      --local: #22c55e;
+      --local-bg: rgba(34, 197, 94, 0.12);
+      --cloud: #60a5fa;
+      --cloud-bg: rgba(96, 165, 250, 0.12);
+      --conflict: #f59e0b;
+      --conflict-bg: rgba(245, 158, 11, 0.14);
+      --danger: #ef4444;
+      --danger-bg: rgba(239, 68, 68, 0.14);
+      --purple: #a78bfa;
+      --purple-bg: rgba(167, 139, 250, 0.12);
+      --radius: 10px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft JhengHei", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 20px 24px 64px;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 20px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 1.35rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    header p {
+      margin: 4px 0 0;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    button {
+      font: inherit;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      padding: 7px 13px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      transition: background 0.15s, border-color 0.15s, opacity 0.15s;
+    }
+
+    button:hover:not(:disabled) {
+      background: var(--surface-3);
+      border-color: #45506d;
+    }
+
+    button:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    button.primary {
+      background: var(--accent);
+      color: #08121a;
+      border-color: var(--accent);
+      font-weight: 600;
+    }
+
+    button.primary:hover:not(:disabled) {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+
+    button.danger {
+      color: #fca5a5;
+      border-color: rgba(239, 68, 68, 0.4);
+      background: var(--danger-bg);
+    }
+
+    button.danger:hover:not(:disabled) {
+      background: rgba(239, 68, 68, 0.25);
+    }
+
+    button.sm {
+      padding: 4px 9px;
+      font-size: 0.78rem;
+      border-radius: 6px;
+    }
+
+    button.active-local {
+      background: var(--local-bg);
+      border-color: var(--local);
+      color: #86efac;
+    }
+
+    button.active-cloud {
+      background: var(--cloud-bg);
+      border-color: var(--cloud);
+      color: #93c5fd;
+    }
+
+    button.active-edit {
+      background: var(--purple-bg);
+      border-color: var(--purple);
+      color: #ddd6fe;
+    }
+
+    .loaders {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    @media (max-width: 860px) {
+      .loaders { grid-template-columns: 1fr; }
+    }
+
+    .dropzone {
+      background: var(--surface);
+      border: 2px dashed var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      transition: border-color 0.15s, background 0.15s;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .dropzone.dragover {
+      border-color: var(--accent);
+      background: rgba(56, 189, 248, 0.08);
+    }
+
+    .dropzone.loaded-cloud { border-style: solid; border-color: rgba(96, 165, 250, 0.45); }
+    .dropzone.loaded-local { border-style: solid; border-color: rgba(34, 197, 94, 0.45); }
+
+    .dropzone-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+
+    .badge-cloud { background: var(--cloud-bg); color: #93c5fd; border: 1px solid rgba(96, 165, 250, 0.35); }
+    .badge-local { background: var(--local-bg); color: #86efac; border: 1px solid rgba(34, 197, 94, 0.35); }
+    .badge-conflict { background: var(--conflict-bg); color: #fcd34d; border: 1px solid rgba(245, 158, 11, 0.4); }
+    .badge-merged { background: var(--purple-bg); color: #c4b5fd; border: 1px solid rgba(167, 139, 250, 0.35); }
+    .badge-added { background: var(--local-bg); color: #86efac; border: 1px solid rgba(34, 197, 94, 0.35); }
+    .badge-excluded { background: var(--danger-bg); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.4); }
+
+    .dropzone-meta {
+      font-size: 0.83rem;
+      color: var(--text-muted);
+    }
+
+    .dropzone-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .paste-box {
+      width: 100%;
+      min-height: 92px;
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 8px;
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      resize: vertical;
+      display: none;
+    }
+
+    .paste-box.open { display: block; }
+
+    .stats-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 14px;
+    }
+
+    .stat-label {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .stat-value {
+      font-size: 1.35rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 14px;
+      margin-bottom: 16px;
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tab-btn.active {
+      background: var(--accent);
+      color: #08121a;
+      border-color: var(--accent);
+      font-weight: 600;
+    }
+
+    .toolbar-right {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .search-input {
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 11px;
+      font-size: 0.85rem;
+      min-width: 230px;
+    }
+
+    .search-input:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .entry-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .entry-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+
+    .entry-card.has-conflict {
+      border-color: rgba(245, 158, 11, 0.55);
+    }
+
+    .entry-card.is-excluded {
+      opacity: 0.62;
+      border-color: rgba(239, 68, 68, 0.4);
+    }
+
+    .entry-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 16px;
+      background: var(--surface-2);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .entry-title-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .entry-id {
+      font-family: var(--mono);
+      font-size: 0.82rem;
+      color: var(--accent);
+      background: rgba(56, 189, 248, 0.1);
+      padding: 2px 7px;
+      border-radius: 6px;
+    }
+
+    .entry-name {
+      font-weight: 600;
+      font-size: 0.96rem;
+    }
+
+    .entry-romaji {
+      color: var(--text-muted);
+      font-size: 0.83rem;
+    }
+
+    .entry-body {
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .diff-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.84rem;
+    }
+
+    .diff-table th,
+    .diff-table td {
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: middle;
+    }
+
+    .diff-table th {
+      color: var(--text-muted);
+      font-weight: 600;
+      font-size: 0.77rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .diff-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .mono {
+      font-family: var(--mono);
+      font-size: 0.81rem;
+    }
+
+    .val-cloud { color: #93c5fd; }
+    .val-local { color: #86efac; }
+    .val-result { font-weight: 600; color: #fde68a; }
+
+    .inline-input {
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--purple);
+      border-radius: 6px;
+      padding: 4px 8px;
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      width: 130px;
+    }
+
+    .ep-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .ep-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      font-family: var(--mono);
+      font-size: 0.77rem;
+    }
+
+    .ep-pill.ep-added {
+      border-color: rgba(34, 197, 94, 0.45);
+      background: var(--local-bg);
+      color: #bbf7d0;
+    }
+
+    .ep-pill.ep-conflict {
+      border-color: rgba(245, 158, 11, 0.55);
+      background: var(--conflict-bg);
+      color: #fde68a;
+    }
+
+    .ep-pill.ep-deleted {
+      border-color: rgba(239, 68, 68, 0.4);
+      background: var(--danger-bg);
+      color: #fca5a5;
+      text-decoration: line-through;
+    }
+
+    .ep-pill button {
+      padding: 0 4px;
+      font-size: 0.72rem;
+      border: none;
+      background: transparent;
+      color: inherit;
+      opacity: 0.75;
+    }
+
+    .ep-pill button:hover { opacity: 1; }
+
+    .json-preview {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-family: var(--mono);
+      font-size: 0.77rem;
+      overflow-x: auto;
+      white-space: pre;
+      max-height: 300px;
+      overflow-y: auto;
+      display: none;
+    }
+
+    .json-preview.open { display: block; }
+
+    .empty-state {
+      text-align: center;
+      padding: 48px 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      color: var(--text-muted);
+    }
+
+    .toast {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      background: var(--surface-3);
+      border: 1px solid var(--accent);
+      color: var(--text);
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: opacity 0.2s, transform 0.2s;
+      z-index: 999;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .sub-heading {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>Bahamut Anime Data 視覺化合併工具</h1>
+        <p>合併雲端基底 <code>anime-data.json</code> 與本地快取 <code>format.json</code>：自動聯集新增作品與集數，衝突預設採納本地快取並支援人工逐項覆寫與編輯。</p>
+      </div>
+      <div class="header-actions">
+        <button id="btnCopyJson" disabled>複製 JSON</button>
+        <button id="btnExportSummaryMd" disabled>匯出差異摘要 (.md)</button>
+        <button id="btnExportSummaryJson" disabled>匯出差異摘要 (.json)</button>
+        <button id="btnDownloadJson" class="primary" disabled>下載 anime-data.json</button>
+      </div>
+    </header>
+
+    <section class="loaders">
+      <div class="dropzone" id="dropCloud">
+        <div class="dropzone-head">
+          <div>
+            <span class="badge badge-cloud">雲端 / 基底 (Cloud Base)</span>
+            <strong style="margin-left: 6px;">anime-data.json</strong>
+          </div>
+          <button class="sm" id="btnClearCloud" style="display:none;">清除</button>
+        </div>
+        <div class="dropzone-meta" id="metaCloud">拖曳檔案到此處、選擇檔案，或貼上 JSON 內容。</div>
+        <div class="dropzone-actions">
+          <input type="file" id="fileCloud" accept=".json,application/json" hidden />
+          <button class="sm" onclick="document.getElementById('fileCloud').click()">選擇檔案</button>
+          <button class="sm" id="btnTogglePasteCloud">貼上 JSON</button>
+        </div>
+        <textarea class="paste-box" id="pasteCloud" placeholder="貼上雲端 anime-data.json 內容..."></textarea>
+      </div>
+
+      <div class="dropzone" id="dropLocal">
+        <div class="dropzone-head">
+          <div>
+            <span class="badge badge-local">本地快取 (Local Cache · 預設優先)</span>
+            <strong style="margin-left: 6px;">format.json</strong>
+          </div>
+          <button class="sm" id="btnClearLocal" style="display:none;">清除</button>
+        </div>
+        <div class="dropzone-meta" id="metaLocal">拖曳檔案到此處、選擇檔案，或貼上 JSON 內容。</div>
+        <div class="dropzone-actions">
+          <input type="file" id="fileLocal" accept=".json,application/json" hidden />
+          <button class="sm" onclick="document.getElementById('fileLocal').click()">選擇檔案</button>
+          <button class="sm" id="btnTogglePasteLocal">貼上 JSON</button>
+        </div>
+        <textarea class="paste-box" id="pasteLocal" placeholder="貼上本地快取 format.json 內容..."></textarea>
+      </div>
+    </section>
+
+    <section class="stats-bar" id="statsBar" style="display:none;">
+      <div class="stat-card">
+        <div class="stat-label">輸出總作品數</div>
+        <div class="stat-value" id="statTotal">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">衝突項目</div>
+        <div class="stat-value" id="statConflict" style="color: var(--conflict);">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">自動合併</div>
+        <div class="stat-value" id="statMerged" style="color: var(--purple);">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">本地新增作品</div>
+        <div class="stat-value" id="statAdded" style="color: var(--local);">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">僅雲端保留</div>
+        <div class="stat-value" id="statCloudOnly" style="color: var(--cloud);">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">已手動排除</div>
+        <div class="stat-value" id="statExcluded" style="color: var(--danger);">0</div>
+      </div>
+    </section>
+
+    <section class="toolbar" id="toolbar" style="display:none;">
+      <div class="tabs" id="filterTabs">
+        <button class="tab-btn active" data-filter="conflict">衝突項目 (<span data-count="conflict">0</span>)</button>
+        <button class="tab-btn" data-filter="merged">自動合併 (<span data-count="merged">0</span>)</button>
+        <button class="tab-btn" data-filter="added">新增作品 (<span data-count="added">0</span>)</button>
+        <button class="tab-btn" data-filter="cloud-only">僅雲端 (<span data-count="cloud-only">0</span>)</button>
+        <button class="tab-btn" data-filter="excluded">已排除 (<span data-count="excluded">0</span>)</button>
+        <button class="tab-btn" data-filter="all">全部 (<span data-count="all">0</span>)</button>
+      </div>
+      <div class="toolbar-right">
+        <input type="search" class="search-input" id="searchInput" placeholder="搜尋 aniListId / bahaId / 作品名稱..." />
+        <button class="sm" id="btnBatchLocal">全部衝突採納本地</button>
+        <button class="sm" id="btnBatchCloud">全部衝突採納雲端</button>
+        <button class="sm" id="btnResetAll">重設決議</button>
+      </div>
+    </section>
+
+    <main id="entryList" class="entry-list">
+      <div class="empty-state">
+        請載入左側「雲端 <code>anime-data.json</code>」與右側「本地快取 <code>format.json</code>」以開始比對與合併。
+      </div>
+    </main>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    (function (global) {
+      "use strict";
+
+      function deepClone(obj) {
+        return obj === undefined ? undefined : JSON.parse(JSON.stringify(obj));
+      }
+
+      function deepEqual(a, b) {
+        if (a === b) return true;
+        if (a === null || b === null || typeof a !== "object" || typeof b !== "object") {
+          return false;
+        }
+        if (Array.isArray(a) !== Array.isArray(b)) return false;
+        if (Array.isArray(a)) {
+          if (a.length !== b.length) return false;
+          for (let i = 0; i < a.length; i++) {
+            if (!deepEqual(a[i], b[i])) return false;
+          }
+          return true;
+        }
+        const keysA = Object.keys(a);
+        const keysB = Object.keys(b);
+        if (keysA.length !== keysB.length) return false;
+        for (const k of keysA) {
+          if (!Object.prototype.hasOwnProperty.call(b, k)) return false;
+          if (!deepEqual(a[k], b[k])) return false;
+        }
+        return true;
+      }
+
+      // Mirrors bahamut-crawler/src/store.py _episode_sort_key
+      function episodeSortCompare(a, b) {
+        const numA = a.trim() !== "" ? Number(a) : NaN;
+        const numB = b.trim() !== "" ? Number(b) : NaN;
+        const isNumA = Number.isFinite(numA);
+        const isNumB = Number.isFinite(numB);
+        if (isNumA && isNumB) {
+          if (numA !== numB) return numA - numB;
+          return 0;
+        }
+        if (isNumA !== isNumB) return isNumA ? -1 : 1;
+        return a < b ? -1 : a > b ? 1 : 0;
+      }
+
+      // Mirrors bahamut-crawler/src/store.py _numeric_key
+      function numericKeyCompare(a, b) {
+        const isDigA = /^\d+$/.test(a);
+        const isDigB = /^\d+$/.test(b);
+        if (isDigA && isDigB) {
+          return Number(a) - Number(b);
+        }
+        if (isDigA !== isDigB) return isDigA ? -1 : 1;
+        return a < b ? -1 : a > b ? 1 : 0;
+      }
+
+      function lexCompare(a, b) {
+        return a < b ? -1 : a > b ? 1 : 0;
+      }
+
+      // Sort episodes and skips while preserving entry and mappings key order
+      function sortEntry(entry) {
+        if (!entry || typeof entry !== "object" || Array.isArray(entry)) return entry;
+        const sortedEntry = { ...entry };
+
+        if (sortedEntry.sources && typeof sortedEntry.sources === "object" && !Array.isArray(sortedEntry.sources)) {
+          const sortedSources = { ...sortedEntry.sources };
+          const baha = sortedSources.baha;
+          if (baha && typeof baha === "object" && !Array.isArray(baha)) {
+            const sortedBaha = { ...baha };
+            if (sortedBaha.episodes && typeof sortedBaha.episodes === "object" && !Array.isArray(sortedBaha.episodes)) {
+              const sortedEps = {};
+              for (const k of Object.keys(sortedBaha.episodes).sort(episodeSortCompare)) {
+                sortedEps[k] = sortedBaha.episodes[k];
+              }
+              sortedBaha.episodes = sortedEps;
+            }
+            if (sortedBaha.skips && typeof sortedBaha.skips === "object" && !Array.isArray(sortedBaha.skips)) {
+              const sortedSkips = {};
+              for (const k of Object.keys(sortedBaha.skips).sort(numericKeyCompare)) {
+                sortedSkips[k] = sortedBaha.skips[k];
+              }
+              sortedBaha.skips = sortedSkips;
+            }
+            sortedSources.baha = sortedBaha;
+          }
+          sortedEntry.sources = sortedSources;
+        }
+
+        return sortedEntry;
+      }
+
+      // Mirrors bahamut-crawler/src/store.py save_anime_data
+      function sortAnimeDatabase(db) {
+        const ordered = {};
+        if (Object.prototype.hasOwnProperty.call(db, "$schema")) {
+          ordered.$schema = db.$schema;
+        }
+        const keys = Object.keys(db).filter((k) => k !== "$schema");
+        const numericKeys = keys.filter((k) => /^\d+$/.test(k)).sort((a, b) => Number(a) - Number(b));
+        const otherKeys = keys.filter((k) => !/^\d+$/.test(k)).sort(lexCompare);
+
+        for (const k of numericKeys.concat(otherKeys)) {
+          ordered[k] = sortEntry(db[k]);
+        }
+        return ordered;
+      }
+
+      function formatAnimeDatabase(db) {
+        return JSON.stringify(sortAnimeDatabase(db), null, 2) + "\n";
+      }
+
+      /**
+       * Analyze cloud and local JSON databases into structured merge items.
+       * Default resolution for every conflict is "local" (local cache wins).
+       */
+      function analyzeMerge(cloudDb, localDb) {
+        const safeCloud = cloudDb && typeof cloudDb === "object" ? cloudDb : {};
+        const safeLocal = localDb && typeof localDb === "object" ? localDb : {};
+        const schemaValue = Object.prototype.hasOwnProperty.call(safeLocal, "$schema")
+          ? safeLocal.$schema
+          : safeCloud.$schema;
+
+        const allIds = Array.from(
+          new Set(
+            Object.keys(safeCloud)
+              .concat(Object.keys(safeLocal))
+              .filter((k) => k !== "$schema")
+          )
+        ).sort(numericKeyCompare);
+
+        const items = [];
+
+        for (const id of allIds) {
+          const cloud = safeCloud[id];
+          const local = safeLocal[id];
+
+          if (cloud && !local) {
+            items.push({
+              id,
+              status: "cloud-only",
+              cloud: deepClone(cloud),
+              local: null,
+              excluded: false,
+              conflicts: [],
+              bahaIdConflict: null,
+              addedEpisodes: [],
+              deletedEpisodes: new Set(),
+              editedEpisodes: {},
+              addedMappings: [],
+            });
+            continue;
+          }
+
+          if (!cloud && local) {
+            const localEps = Object.keys((((local.sources || {}).baha || {}).episodes) || {}).sort(episodeSortCompare);
+            items.push({
+              id,
+              status: "added",
+              cloud: null,
+              local: deepClone(local),
+              excluded: false,
+              conflicts: [],
+              bahaIdConflict: null,
+              addedEpisodes: localEps,
+              deletedEpisodes: new Set(),
+              editedEpisodes: {},
+              addedMappings: Object.keys(local.mappings || {}),
+            });
+            continue;
+          }
+
+          // Both exist
+          const conflicts = [];
+          const cloudTitle = cloud.title || {};
+          const localTitle = local.title || {};
+
+          if ((cloudTitle.native || "") !== (localTitle.native || "")) {
+            conflicts.push({
+              key: "title.native",
+              label: "標題 (native)",
+              cloudVal: cloudTitle.native ?? "",
+              localVal: localTitle.native ?? "",
+              choice: "local",
+              editedVal: null,
+              valueType: "string",
+            });
+          }
+          if ((cloudTitle.romaji || "") !== (localTitle.romaji || "")) {
+            conflicts.push({
+              key: "title.romaji",
+              label: "標題 (romaji)",
+              cloudVal: cloudTitle.romaji ?? "",
+              localVal: localTitle.romaji ?? "",
+              choice: "local",
+              editedVal: null,
+              valueType: "string",
+            });
+          }
+          if ((cloud.type || "") !== (local.type || "")) {
+            conflicts.push({
+              key: "type",
+              label: "作品類型 (type)",
+              cloudVal: cloud.type ?? "",
+              localVal: local.type ?? "",
+              choice: "local",
+              editedVal: null,
+              valueType: "string",
+            });
+          }
+
+          const cloudMappings = cloud.mappings || {};
+          const localMappings = local.mappings || {};
+          const mappingKeys = Array.from(new Set(Object.keys(cloudMappings).concat(Object.keys(localMappings)))).sort(lexCompare);
+          const addedMappings = [];
+
+          for (const mk of mappingKeys) {
+            const hasC = Object.prototype.hasOwnProperty.call(cloudMappings, mk);
+            const hasL = Object.prototype.hasOwnProperty.call(localMappings, mk);
+            if (!hasC && hasL) {
+              addedMappings.push(mk);
+            } else if (hasC && hasL && !deepEqual(cloudMappings[mk], localMappings[mk])) {
+              conflicts.push({
+                key: `mappings.${mk}`,
+                label: `mappings.${mk}`,
+                cloudVal: cloudMappings[mk],
+                localVal: localMappings[mk],
+                choice: "local",
+                editedVal: null,
+                valueType: typeof localMappings[mk] === "number" ? "number" : "json",
+              });
+            }
+          }
+
+          const cloudBaha = (cloud.sources || {}).baha || {};
+          const localBaha = (local.sources || {}).baha || {};
+          const cloudBahaId = cloudBaha.bahaId;
+          const localBahaId = localBaha.bahaId;
+
+          let bahaIdConflict = null;
+          const addedEpisodes = [];
+
+          if (cloudBahaId !== localBahaId) {
+            bahaIdConflict = {
+              cloudBahaId,
+              localBahaId,
+              // "local" | "cloud" | "union-local" | "union-cloud" | "edit"
+              choice: "local",
+              editedBahaId: null,
+            };
+          } else {
+            const cloudEps = cloudBaha.episodes || {};
+            const localEps = localBaha.episodes || {};
+            const epKeys = Array.from(new Set(Object.keys(cloudEps).concat(Object.keys(localEps)))).sort(episodeSortCompare);
+
+            for (const ep of epKeys) {
+              const hasC = Object.prototype.hasOwnProperty.call(cloudEps, ep);
+              const hasL = Object.prototype.hasOwnProperty.call(localEps, ep);
+              if (!hasC && hasL) {
+                addedEpisodes.push(ep);
+              } else if (hasC && hasL && !deepEqual(cloudEps[ep], localEps[ep])) {
+                conflicts.push({
+                  key: `episodes.${ep}`,
+                  epKey: ep,
+                  label: `第 ${ep} 集 SN`,
+                  cloudVal: cloudEps[ep],
+                  localVal: localEps[ep],
+                  choice: "local",
+                  editedVal: null,
+                  valueType: "number",
+                });
+              }
+            }
+
+            const cloudSkips = cloudBaha.skips || {};
+            const localSkips = localBaha.skips || {};
+            const skipKeys = Array.from(new Set(Object.keys(cloudSkips).concat(Object.keys(localSkips)))).sort(numericKeyCompare);
+            for (const sk of skipKeys) {
+              const hasC = Object.prototype.hasOwnProperty.call(cloudSkips, sk);
+              const hasL = Object.prototype.hasOwnProperty.call(localSkips, sk);
+              if (hasC && hasL && !deepEqual(cloudSkips[sk], localSkips[sk])) {
+                conflicts.push({
+                  key: `skips.${sk}`,
+                  label: `skips.${sk}`,
+                  cloudVal: cloudSkips[sk],
+                  localVal: localSkips[sk],
+                  choice: "local",
+                  editedVal: null,
+                  valueType: "json",
+                });
+              }
+            }
+          }
+
+          // Check other sources besides baha
+          const cloudSources = cloud.sources || {};
+          const localSources = local.sources || {};
+          const otherSourceKeys = Array.from(
+            new Set(Object.keys(cloudSources).concat(Object.keys(localSources)))
+          )
+            .filter((k) => k !== "baha")
+            .sort(lexCompare);
+
+          for (const sk of otherSourceKeys) {
+            const hasC = Object.prototype.hasOwnProperty.call(cloudSources, sk);
+            const hasL = Object.prototype.hasOwnProperty.call(localSources, sk);
+            if (hasC && hasL && !deepEqual(cloudSources[sk], localSources[sk])) {
+              conflicts.push({
+                key: `sources.${sk}`,
+                label: `sources.${sk}`,
+                cloudVal: cloudSources[sk],
+                localVal: localSources[sk],
+                choice: "local",
+                editedVal: null,
+                valueType: "json",
+              });
+            }
+          }
+
+          const hasConflicts = conflicts.length > 0 || bahaIdConflict !== null;
+          const hasChanges = hasConflicts || addedEpisodes.length > 0 || addedMappings.length > 0 ||
+            !deepEqual(cloudSkipsSafe(cloudBaha), cloudSkipsSafe(localBaha)) ||
+            otherSourceKeys.some((k) => !Object.prototype.hasOwnProperty.call(cloudSources, k));
+
+          items.push({
+            id,
+            status: hasConflicts ? "conflict" : hasChanges ? "merged" : "cloud-only",
+            cloud: deepClone(cloud),
+            local: deepClone(local),
+            excluded: false,
+            conflicts,
+            bahaIdConflict,
+            addedEpisodes,
+            deletedEpisodes: new Set(),
+            editedEpisodes: {},
+            addedMappings,
+          });
+        }
+
+        return { schemaValue, items };
+      }
+
+      function cloudSkipsSafe(bahaObj) {
+        return (bahaObj && bahaObj.skips) || {};
+      }
+
+      function resolveConflictValue(c) {
+        if (c.choice === "cloud") return deepClone(c.cloudVal);
+        if (c.choice === "edit" && c.editedVal !== null) return deepClone(c.editedVal);
+        return deepClone(c.localVal);
+      }
+
+      /**
+       * Build a new object preserving cloudObj's key order first,
+       * then appending any new keys from localObj (and optional overrides).
+       */
+      function buildOrderedObject(cloudObj, localObj, overrides) {
+        const c = cloudObj && typeof cloudObj === "object" && !Array.isArray(cloudObj) ? cloudObj : {};
+        const l = localObj && typeof localObj === "object" && !Array.isArray(localObj) ? localObj : {};
+        const ov = overrides || {};
+        const result = {};
+
+        for (const k of Object.keys(c)) {
+          if (Object.prototype.hasOwnProperty.call(ov, k)) {
+            result[k] = ov[k];
+          } else if (Object.prototype.hasOwnProperty.call(l, k)) {
+            result[k] = deepClone(l[k]);
+          } else {
+            result[k] = deepClone(c[k]);
+          }
+        }
+        for (const k of Object.keys(l)) {
+          if (!Object.prototype.hasOwnProperty.call(c, k)) {
+            result[k] = Object.prototype.hasOwnProperty.call(ov, k) ? ov[k] : deepClone(l[k]);
+          }
+        }
+        for (const k of Object.keys(ov)) {
+          if (!Object.prototype.hasOwnProperty.call(result, k)) {
+            result[k] = ov[k];
+          }
+        }
+        return result;
+      }
+
+      function resolveEntry(item) {
+        if (item.excluded) return null;
+
+        if (item.status === "cloud-only" && !item.local) {
+          const out = deepClone(item.cloud);
+          applyEpisodeOverrides(out, item);
+          return sortEntry(out);
+        }
+
+        if (item.status === "added" && !item.cloud) {
+          const out = deepClone(item.local);
+          applyEpisodeOverrides(out, item);
+          return sortEntry(out);
+        }
+
+        const cloud = item.cloud;
+        const local = item.local;
+        const conflictMap = Object.create(null);
+        for (const c of item.conflicts) {
+          conflictMap[c.key] = c;
+        }
+
+        const titleOverrides = {};
+        if (conflictMap["title.native"]) titleOverrides.native = resolveConflictValue(conflictMap["title.native"]);
+        if (conflictMap["title.romaji"]) titleOverrides.romaji = resolveConflictValue(conflictMap["title.romaji"]);
+        const resolvedTitle = buildOrderedObject(cloud.title, local.title, titleOverrides);
+
+        const resolvedType = conflictMap["type"]
+          ? resolveConflictValue(conflictMap["type"])
+          : (local.type || cloud.type || "TV");
+
+        const mappingOverrides = {};
+        for (const c of item.conflicts) {
+          if (c.key.startsWith("mappings.")) {
+            const mk = c.key.slice("mappings.".length);
+            mappingOverrides[mk] = resolveConflictValue(c);
+          }
+        }
+        const resolvedMappings = buildOrderedObject(cloud.mappings, local.mappings, mappingOverrides);
+
+        const cloudSources = cloud.sources || {};
+        const localSources = local.sources || {};
+        const sourceOverrides = {};
+        for (const c of item.conflicts) {
+          if (c.key.startsWith("sources.")) {
+            const sk = c.key.slice("sources.".length);
+            sourceOverrides[sk] = resolveConflictValue(c);
+          }
+        }
+
+        const cloudBaha = cloudSources.baha || {};
+        const localBaha = localSources.baha || {};
+        let resolvedBaha;
+
+        if (item.bahaIdConflict) {
+          const bc = item.bahaIdConflict;
+          if (bc.choice === "cloud") {
+            resolvedBaha = deepClone(cloudBaha);
+          } else if (bc.choice === "union-cloud") {
+            resolvedBaha = buildOrderedObject(cloudBaha, localBaha, {
+              bahaId: bc.cloudBahaId,
+              episodes: { ...(localBaha.episodes || {}), ...(cloudBaha.episodes || {}) },
+            });
+          } else if (bc.choice === "union-local") {
+            resolvedBaha = buildOrderedObject(cloudBaha, localBaha, {
+              bahaId: bc.localBahaId,
+              episodes: { ...(cloudBaha.episodes || {}), ...(localBaha.episodes || {}) },
+            });
+          } else if (bc.choice === "edit" && bc.editedBahaId !== null) {
+            resolvedBaha = buildOrderedObject(cloudBaha, localBaha, {
+              bahaId: bc.editedBahaId,
+              episodes: { ...(cloudBaha.episodes || {}), ...(localBaha.episodes || {}) },
+            });
+          } else {
+            // default: "local"
+            resolvedBaha = deepClone(localBaha);
+          }
+        } else {
+          const mergedEpisodes = {
+            ...(cloudBaha.episodes || {}),
+            ...(localBaha.episodes || {}),
+          };
+          for (const c of item.conflicts) {
+            if (c.key.startsWith("episodes.")) {
+              if (c.choice === "delete") {
+                delete mergedEpisodes[c.epKey];
+              } else {
+                mergedEpisodes[c.epKey] = resolveConflictValue(c);
+              }
+            }
+          }
+
+          const mergedSkips = {
+            ...(cloudBaha.skips || {}),
+            ...(localBaha.skips || {}),
+          };
+          for (const c of item.conflicts) {
+            if (c.key.startsWith("skips.")) {
+              const sk = c.key.slice("skips.".length);
+              mergedSkips[sk] = resolveConflictValue(c);
+            }
+          }
+
+          const bahaOverrides = {
+            bahaId: localBaha.bahaId ?? cloudBaha.bahaId,
+            episodes: mergedEpisodes,
+          };
+          if (Object.keys(mergedSkips).length > 0) {
+            bahaOverrides.skips = mergedSkips;
+          }
+          resolvedBaha = buildOrderedObject(cloudBaha, localBaha, bahaOverrides);
+        }
+
+        sourceOverrides.baha = resolvedBaha;
+        const resolvedSources = buildOrderedObject(cloudSources, localSources, sourceOverrides);
+
+        const out = buildOrderedObject(cloud, local, {
+          aniListId: local.aniListId ?? cloud.aniListId ?? Number(item.id),
+          title: resolvedTitle,
+          type: resolvedType,
+          mappings: resolvedMappings,
+          sources: resolvedSources,
+        });
+
+        applyEpisodeOverrides(out, item);
+        return sortEntry(out);
+      }
+
+      function applyEpisodeOverrides(entry, item) {
+        const eps = (((entry || {}).sources || {}).baha || {}).episodes;
+        if (!eps) return;
+        for (const ep of item.deletedEpisodes) {
+          delete eps[ep];
+        }
+        for (const [ep, val] of Object.entries(item.editedEpisodes)) {
+          if (!item.deletedEpisodes.has(ep)) {
+            eps[ep] = val;
+          }
+        }
+      }
+
+      function buildMergedDatabase(analysis) {
+        const db = {};
+        if (analysis.schemaValue !== undefined) {
+          db.$schema = analysis.schemaValue;
+        }
+        for (const item of analysis.items) {
+          const resolved = resolveEntry(item);
+          if (resolved !== null) {
+            db[item.id] = resolved;
+          }
+        }
+        return sortAnimeDatabase(db);
+      }
+
+      function buildDiffSummary(analysis) {
+        const summary = {
+          generatedAt: new Date().toISOString(),
+          counts: {
+            totalOutput: 0,
+            conflict: 0,
+            merged: 0,
+            added: 0,
+            cloudOnly: 0,
+            excluded: 0,
+          },
+          addedEntries: [],
+          mergedEntries: [],
+          conflicts: [],
+          excludedEntries: [],
+        };
+
+        for (const item of analysis.items) {
+          if (item.excluded) {
+            summary.counts.excluded++;
+            summary.excludedEntries.push({
+              aniListId: item.id,
+              title: getDisplayTitle(item),
+            });
+            continue;
+          }
+          summary.counts.totalOutput++;
+          if (item.status === "conflict") {
+            summary.counts.conflict++;
+            summary.conflicts.push({
+              aniListId: item.id,
+              title: getDisplayTitle(item),
+              bahaIdConflict: item.bahaIdConflict
+                ? {
+                    cloud: item.bahaIdConflict.cloudBahaId,
+                    local: item.bahaIdConflict.localBahaId,
+                    resolution: item.bahaIdConflict.choice,
+                    editedBahaId: item.bahaIdConflict.editedBahaId,
+                  }
+                : null,
+              fieldResolutions: item.conflicts.map((c) => ({
+                field: c.key,
+                cloud: c.cloudVal,
+                local: c.localVal,
+                choice: c.choice,
+                finalValue: c.choice === "delete" ? null : resolveConflictValue(c),
+              })),
+            });
+          } else if (item.status === "merged") {
+            summary.counts.merged++;
+            summary.mergedEntries.push({
+              aniListId: item.id,
+              title: getDisplayTitle(item),
+              addedEpisodes: item.addedEpisodes,
+              addedMappings: item.addedMappings,
+            });
+          } else if (item.status === "added") {
+            summary.counts.added++;
+            summary.addedEntries.push({
+              aniListId: item.id,
+              title: getDisplayTitle(item),
+              episodes: item.addedEpisodes,
+            });
+          } else {
+            summary.counts.cloudOnly++;
+          }
+        }
+        return summary;
+      }
+
+      function formatSummaryMarkdown(summary) {
+        const lines = [
+          "# Anime Data 合併差異摘要",
+          "",
+          `- 產生時間: ${summary.generatedAt}`,
+          `- 輸出總筆數: ${summary.counts.totalOutput}`,
+          `- 衝突處理: ${summary.counts.conflict}`,
+          `- 自動合併: ${summary.counts.merged}`,
+          `- 本地新增: ${summary.counts.added}`,
+          `- 僅雲端保留: ${summary.counts.cloudOnly}`,
+          `- 已排除: ${summary.counts.excluded}`,
+          "",
+        ];
+        if (summary.conflicts.length > 0) {
+          lines.push("## 衝突決議");
+          for (const c of summary.conflicts) {
+            lines.push(`- **${c.aniListId}** (${c.title})`);
+            if (c.bahaIdConflict) {
+              lines.push(
+                `  - \`bahaId\`: 雲端 \`${c.bahaIdConflict.cloud}\` vs 本地 \`${c.bahaIdConflict.local}\` → **${c.bahaIdConflict.resolution}**`
+              );
+            }
+            for (const f of c.fieldResolutions) {
+              lines.push(
+                `  - \`${f.field}\`: 雲端 \`${JSON.stringify(f.cloud)}\` vs 本地 \`${JSON.stringify(f.local)}\` → **${f.choice}** (${JSON.stringify(f.finalValue)})`
+              );
+            }
+          }
+          lines.push("");
+        }
+        if (summary.addedEntries.length > 0) {
+          lines.push("## 本地新增作品");
+          for (const a of summary.addedEntries) {
+            lines.push(`- **${a.aniListId}** (${a.title}) — 集數: ${a.episodes.join(", ") || "無"}`);
+          }
+          lines.push("");
+        }
+        if (summary.mergedEntries.length > 0) {
+          lines.push("## 自動合併作品");
+          for (const m of summary.mergedEntries) {
+            lines.push(`- **${m.aniListId}** (${m.title}) — 新增集數: ${m.addedEpisodes.join(", ") || "無"}`);
+          }
+          lines.push("");
+        }
+        if (summary.excludedEntries.length > 0) {
+          lines.push("## 已排除作品");
+          for (const e of summary.excludedEntries) {
+            lines.push(`- **${e.aniListId}** (${e.title})`);
+          }
+          lines.push("");
+        }
+        return lines.join("\n");
+      }
+
+      function getDisplayTitle(item) {
+        const src = item.local || item.cloud || {};
+        const t = src.title || {};
+        return t.native || t.romaji || "(無標題)";
+      }
+
+      // Expose pure functions for automated testing in Node/browser
+      global.AnimeMergeCore = {
+        episodeSortCompare,
+        numericKeyCompare,
+        sortEntry,
+        sortAnimeDatabase,
+        formatAnimeDatabase,
+        analyzeMerge,
+        resolveEntry,
+        buildMergedDatabase,
+        buildDiffSummary,
+        formatSummaryMarkdown,
+      };
+
+      // Browser UI controller
+      if (typeof document === "undefined") return;
+
+      const state = {
+        cloudDb: null,
+        localDb: null,
+        cloudName: "",
+        localName: "",
+        analysis: null,
+        filter: "conflict",
+        search: "",
+      };
+
+      const el = {
+        dropCloud: document.getElementById("dropCloud"),
+        dropLocal: document.getElementById("dropLocal"),
+        fileCloud: document.getElementById("fileCloud"),
+        fileLocal: document.getElementById("fileLocal"),
+        metaCloud: document.getElementById("metaCloud"),
+        metaLocal: document.getElementById("metaLocal"),
+        pasteCloud: document.getElementById("pasteCloud"),
+        pasteLocal: document.getElementById("pasteLocal"),
+        btnTogglePasteCloud: document.getElementById("btnTogglePasteCloud"),
+        btnTogglePasteLocal: document.getElementById("btnTogglePasteLocal"),
+        btnClearCloud: document.getElementById("btnClearCloud"),
+        btnClearLocal: document.getElementById("btnClearLocal"),
+        statsBar: document.getElementById("statsBar"),
+        toolbar: document.getElementById("toolbar"),
+        entryList: document.getElementById("entryList"),
+        searchInput: document.getElementById("searchInput"),
+        filterTabs: document.getElementById("filterTabs"),
+        btnBatchLocal: document.getElementById("btnBatchLocal"),
+        btnBatchCloud: document.getElementById("btnBatchCloud"),
+        btnResetAll: document.getElementById("btnResetAll"),
+        btnCopyJson: document.getElementById("btnCopyJson"),
+        btnDownloadJson: document.getElementById("btnDownloadJson"),
+        btnExportSummaryMd: document.getElementById("btnExportSummaryMd"),
+        btnExportSummaryJson: document.getElementById("btnExportSummaryJson"),
+        toast: document.getElementById("toast"),
+      };
+
+      let toastTimer = null;
+      function showToast(msg) {
+        el.toast.textContent = msg;
+        el.toast.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.toast.classList.remove("show"), 2600);
+      }
+
+      function countStatsSummary(db) {
+        const keys = Object.keys(db).filter((k) => k !== "$schema");
+        let epCount = 0;
+        for (const k of keys) {
+          const eps = (((db[k] || {}).sources || {}).baha || {}).episodes || {};
+          epCount += Object.keys(eps).length;
+        }
+        return { entries: keys.length, episodes: epCount };
+      }
+
+      function loadJsonText(side, rawText, sourceLabel) {
+        try {
+          const parsed = JSON.parse(rawText);
+          if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
+            throw new Error("根節點必須是 JSON Object（以 aniListId 為鍵）");
+          }
+          const stats = countStatsSummary(parsed);
+          if (side === "cloud") {
+            state.cloudDb = parsed;
+            state.cloudName = sourceLabel;
+            el.dropCloud.classList.add("loaded-cloud");
+            el.btnClearCloud.style.display = "";
+            el.metaCloud.textContent = `已載入：${sourceLabel}（${stats.entries} 部作品 / ${stats.episodes} 集）`;
+          } else {
+            state.localDb = parsed;
+            state.localName = sourceLabel;
+            el.dropLocal.classList.add("loaded-local");
+            el.btnClearLocal.style.display = "";
+            el.metaLocal.textContent = `已載入：${sourceLabel}（${stats.entries} 部作品 / ${stats.episodes} 集）`;
+          }
+          runAnalysis();
+        } catch (err) {
+          showToast(`JSON 解析失敗 (${sourceLabel}): ${err.message}`);
+        }
+      }
+
+      function clearSide(side) {
+        if (side === "cloud") {
+          state.cloudDb = null;
+          state.cloudName = "";
+          el.fileCloud.value = "";
+          el.pasteCloud.value = "";
+          el.dropCloud.classList.remove("loaded-cloud");
+          el.btnClearCloud.style.display = "none";
+          el.metaCloud.textContent = "拖曳檔案到此處、選擇檔案，或貼上 JSON 內容。";
+        } else {
+          state.localDb = null;
+          state.localName = "";
+          el.fileLocal.value = "";
+          el.pasteLocal.value = "";
+          el.dropLocal.classList.remove("loaded-local");
+          el.btnClearLocal.style.display = "none";
+          el.metaLocal.textContent = "拖曳檔案到此處、選擇檔案，或貼上 JSON 內容。";
+        }
+        runAnalysis();
+      }
+
+      function setupDropzone(dropEl, fileInput, side) {
+        dropEl.addEventListener("dragover", (e) => {
+          e.preventDefault();
+          dropEl.classList.add("dragover");
+        });
+        dropEl.addEventListener("dragleave", () => dropEl.classList.remove("dragover"));
+        dropEl.addEventListener("drop", (e) => {
+          e.preventDefault();
+          dropEl.classList.remove("dragover");
+          const file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+          if (!file) return;
+          file.text().then((txt) => loadJsonText(side, txt, file.name));
+        });
+        fileInput.addEventListener("change", () => {
+          const file = fileInput.files && fileInput.files[0];
+          if (!file) return;
+          file.text().then((txt) => loadJsonText(side, txt, file.name));
+        });
+      }
+
+      setupDropzone(el.dropCloud, el.fileCloud, "cloud");
+      setupDropzone(el.dropLocal, el.fileLocal, "local");
+
+      el.btnTogglePasteCloud.addEventListener("click", () => el.pasteCloud.classList.toggle("open"));
+      el.btnTogglePasteLocal.addEventListener("click", () => el.pasteLocal.classList.toggle("open"));
+      el.pasteCloud.addEventListener("input", () => {
+        if (el.pasteCloud.value.trim()) loadJsonText("cloud", el.pasteCloud.value, "貼上內容");
+      });
+      el.pasteLocal.addEventListener("input", () => {
+        if (el.pasteLocal.value.trim()) loadJsonText("local", el.pasteLocal.value, "貼上內容");
+      });
+      el.btnClearCloud.addEventListener("click", () => clearSide("cloud"));
+      el.btnClearLocal.addEventListener("click", () => clearSide("local"));
+
+      function runAnalysis() {
+        const ready = Boolean(state.cloudDb && state.localDb);
+        el.btnCopyJson.disabled = !ready;
+        el.btnDownloadJson.disabled = !ready;
+        el.btnExportSummaryMd.disabled = !ready;
+        el.btnExportSummaryJson.disabled = !ready;
+
+        if (!ready) {
+          state.analysis = null;
+          el.statsBar.style.display = "none";
+          el.toolbar.style.display = "none";
+          el.entryList.innerHTML = `<div class="empty-state">請載入左側「雲端 <code>anime-data.json</code>」與右側「本地快取 <code>format.json</code>」以開始比對與合併。</div>`;
+          return;
+        }
+
+        state.analysis = analyzeMerge(state.cloudDb, state.localDb);
+        const hasConflicts = state.analysis.items.some((i) => i.status === "conflict");
+        state.filter = hasConflicts ? "conflict" : "merged";
+        if (!hasConflicts && !state.analysis.items.some((i) => i.status === "merged")) {
+          state.filter = "added";
+        }
+        el.statsBar.style.display = "grid";
+        el.toolbar.style.display = "flex";
+        renderAll();
+      }
+
+      function computeCounts() {
+        const counts = { total: 0, conflict: 0, merged: 0, added: 0, "cloud-only": 0, excluded: 0, all: 0 };
+        if (!state.analysis) return counts;
+        counts.all = state.analysis.items.length;
+        for (const item of state.analysis.items) {
+          if (item.excluded) {
+            counts.excluded++;
+          } else {
+            counts.total++;
+            counts[item.status]++;
+          }
+        }
+        return counts;
+      }
+
+      function renderStatsAndTabs() {
+        const counts = computeCounts();
+        document.getElementById("statTotal").textContent = counts.total;
+        document.getElementById("statConflict").textContent = counts.conflict;
+        document.getElementById("statMerged").textContent = counts.merged;
+        document.getElementById("statAdded").textContent = counts.added;
+        document.getElementById("statCloudOnly").textContent = counts["cloud-only"];
+        document.getElementById("statExcluded").textContent = counts.excluded;
+
+        for (const btn of el.filterTabs.querySelectorAll(".tab-btn")) {
+          const f = btn.dataset.filter;
+          btn.classList.toggle("active", f === state.filter);
+          const span = btn.querySelector("[data-count]");
+          if (span) span.textContent = counts[f] ?? 0;
+        }
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function formatValueDisplay(val) {
+        if (val === undefined) return "—";
+        if (typeof val === "string" || typeof val === "number" || typeof val === "boolean") {
+          return String(val);
+        }
+        return JSON.stringify(val);
+      }
+
+      function parseEditedValue(raw, valueType) {
+        if (valueType === "number") {
+          const n = Number(raw);
+          if (!Number.isFinite(n)) throw new Error("必須為有效數字");
+          return n;
+        }
+        if (valueType === "json") {
+          return JSON.parse(raw);
+        }
+        return raw;
+      }
+
+      function getFilteredItems() {
+        if (!state.analysis) return [];
+        const q = state.search.trim().toLowerCase();
+        return state.analysis.items.filter((item) => {
+          if (state.filter === "excluded") {
+            if (!item.excluded) return false;
+          } else if (state.filter !== "all") {
+            if (item.excluded || item.status !== state.filter) return false;
+          }
+
+          if (!q) return true;
+          const src = item.local || item.cloud || {};
+          const title = src.title || {};
+          const bahaId = String((((src.sources || {}).baha || {}).bahaId) || "");
+          return (
+            item.id.toLowerCase().includes(q) ||
+            bahaId.toLowerCase().includes(q) ||
+            (title.native || "").toLowerCase().includes(q) ||
+            (title.romaji || "").toLowerCase().includes(q)
+          );
+        });
+      }
+
+      function renderAll() {
+        renderStatsAndTabs();
+        const items = getFilteredItems();
+
+        if (items.length === 0) {
+          el.entryList.innerHTML = `<div class="empty-state">目前篩選條件下沒有符合的作品項目。</div>`;
+          return;
+        }
+
+        const MAX_RENDER = 150;
+        const visible = items.slice(0, MAX_RENDER);
+        const fragments = visible.map(renderItemCard).join("");
+        const overflowNotice = items.length > MAX_RENDER
+          ? `<div class="empty-state">共 ${items.length} 筆結果，為維持流暢度僅顯示前 ${MAX_RENDER} 筆；請使用上方搜尋框縮小範圍。</div>`
+          : "";
+
+        el.entryList.innerHTML = fragments + overflowNotice;
+      }
+
+      function renderItemCard(item) {
+        const src = item.local || item.cloud || {};
+        const title = src.title || {};
+        const statusBadge = item.excluded
+          ? `<span class="badge badge-excluded">已排除</span>`
+          : item.status === "conflict"
+          ? `<span class="badge badge-conflict">衝突 (${item.conflicts.length + (item.bahaIdConflict ? 1 : 0)})</span>`
+          : item.status === "merged"
+          ? `<span class="badge badge-merged">自動合併</span>`
+          : item.status === "added"
+          ? `<span class="badge badge-added">本地新增</span>`
+          : `<span class="badge badge-cloud">僅雲端</span>`;
+
+        const resolved = resolveEntry(item);
+        const resolvedEps = (((resolved || {}).sources || {}).baha || {}).episodes || {};
+        const addedSet = new Set(item.addedEpisodes);
+        const conflictEpSet = new Set(item.conflicts.filter((c) => c.epKey).map((c) => c.epKey));
+
+        let bahaConflictHtml = "";
+        if (item.bahaIdConflict) {
+          const bc = item.bahaIdConflict;
+          const curBahaId = resolved ? resolved.sources.baha.bahaId : "—";
+          bahaConflictHtml = `
+            <div>
+              <div class="sub-heading">bahaId 不一致衝突（需決定如何處理對應集數）</div>
+              <table class="diff-table">
+                <thead>
+                  <tr><th>欄位</th><th>雲端</th><th>本地快取</th><th>最終採納</th><th>操作</th></tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="mono">sources.baha.bahaId</td>
+                    <td class="mono val-cloud">${escapeHtml(bc.cloudBahaId)}</td>
+                    <td class="mono val-local">${escapeHtml(bc.localBahaId)}</td>
+                    <td class="mono val-result">${escapeHtml(curBahaId)}</td>
+                    <td>
+                      <button class="sm ${bc.choice === "local" ? "active-local" : ""}" data-action="baha-choice" data-id="${item.id}" data-choice="local">採納本地</button>
+                      <button class="sm ${bc.choice === "cloud" ? "active-cloud" : ""}" data-action="baha-choice" data-id="${item.id}" data-choice="cloud">採納雲端</button>
+                      <button class="sm ${bc.choice === "union-local" ? "active-edit" : ""}" data-action="baha-choice" data-id="${item.id}" data-choice="union-local">本地ID+聯集集數</button>
+                      <button class="sm ${bc.choice === "union-cloud" ? "active-edit" : ""}" data-action="baha-choice" data-id="${item.id}" data-choice="union-cloud">雲端ID+聯集集數</button>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>`;
+        }
+
+        let conflictsHtml = "";
+        if (item.conflicts.length > 0) {
+          const rows = item.conflicts
+            .map((c, idx) => {
+              const finalText = c.choice === "delete" ? "(已刪除此集數)" : formatValueDisplay(resolveConflictValue(c));
+              return `
+                <tr>
+                  <td class="mono">${escapeHtml(c.label)}</td>
+                  <td class="mono val-cloud">${escapeHtml(formatValueDisplay(c.cloudVal))}</td>
+                  <td class="mono val-local">${escapeHtml(formatValueDisplay(c.localVal))}</td>
+                  <td class="mono val-result">${escapeHtml(finalText)}</td>
+                  <td>
+                    <button class="sm ${c.choice === "local" ? "active-local" : ""}" data-action="conflict-choice" data-id="${item.id}" data-idx="${idx}" data-choice="local">本地</button>
+                    <button class="sm ${c.choice === "cloud" ? "active-cloud" : ""}" data-action="conflict-choice" data-id="${item.id}" data-idx="${idx}" data-choice="cloud">雲端</button>
+                    <button class="sm ${c.choice === "edit" ? "active-edit" : ""}" data-action="conflict-edit" data-id="${item.id}" data-idx="${idx}">編輯</button>
+                    ${c.epKey ? `<button class="sm danger" data-action="conflict-choice" data-id="${item.id}" data-idx="${idx}" data-choice="delete">刪除</button>` : ""}
+                  </td>
+                </tr>`;
+            })
+            .join("");
+
+          conflictsHtml = `
+            <div>
+              <div class="sub-heading">欄位 / 集數衝突</div>
+              <table class="diff-table">
+                <thead>
+                  <tr><th>欄位</th><th>雲端</th><th>本地快取</th><th>最終結果</th><th>操作</th></tr>
+                </thead>
+                <tbody>${rows}</tbody>
+              </table>
+            </div>`;
+        }
+
+        let episodesHtml = "";
+        if (!item.excluded) {
+          const allEpKeys = Array.from(
+            new Set(Object.keys(resolvedEps).concat(Array.from(item.deletedEpisodes)))
+          ).sort(episodeSortCompare);
+
+          if (allEpKeys.length > 0) {
+            const pills = allEpKeys
+              .map((ep) => {
+                const isDeleted = item.deletedEpisodes.has(ep);
+                const isAdded = addedSet.has(ep);
+                const isConflict = conflictEpSet.has(ep);
+                const sn = isDeleted ? (item.local?.sources?.baha?.episodes?.[ep] ?? item.cloud?.sources?.baha?.episodes?.[ep] ?? "") : resolvedEps[ep];
+                const cls = isDeleted ? "ep-deleted" : isConflict ? "ep-conflict" : isAdded ? "ep-added" : "";
+                return `
+                  <span class="ep-pill ${cls}">
+                    <span>EP ${escapeHtml(ep)}: ${escapeHtml(sn)}</span>
+                    ${!isDeleted ? `<button title="編輯此集 SN" data-action="ep-edit" data-id="${item.id}" data-ep="${escapeHtml(ep)}">✎</button>` : ""}
+                    <button title="${isDeleted ? "復原此集數" : "刪除此集數"}" data-action="ep-toggle-del" data-id="${item.id}" data-ep="${escapeHtml(ep)}">${isDeleted ? "↺" : "×"}</button>
+                  </span>`;
+              })
+              .join("");
+
+            episodesHtml = `
+              <div>
+                <div class="sub-heading">合併後集數列表（綠色＝本地新增，黃色＝曾有衝突）</div>
+                <div class="ep-pills">${pills}</div>
+              </div>`;
+          }
+        }
+
+        const previewJson = resolved ? JSON.stringify(resolved, null, 2) : "// 此作品已手動排除，不會輸出";
+
+        return `
+          <article class="entry-card ${item.status === "conflict" && !item.excluded ? "has-conflict" : ""} ${item.excluded ? "is-excluded" : ""}" data-entry-id="${item.id}">
+            <div class="entry-header">
+              <div class="entry-title-group">
+                ${statusBadge}
+                <span class="entry-id">AniList #${escapeHtml(item.id)}</span>
+                <span class="entry-name">${escapeHtml(title.native || "(無日文標題)")}</span>
+                <span class="entry-romaji">${escapeHtml(title.romaji || "")}</span>
+              </div>
+              <div class="entry-actions">
+                <button class="sm" data-action="toggle-preview" data-id="${item.id}">JSON 預覽</button>
+                <button class="sm ${item.excluded ? "" : "danger"}" data-action="toggle-exclude" data-id="${item.id}">${item.excluded ? "恢復納入" : "排除此作品"}</button>
+              </div>
+            </div>
+            <div class="entry-body">
+              ${bahaConflictHtml}
+              ${conflictsHtml}
+              ${episodesHtml}
+              <pre class="json-preview" id="preview-${escapeHtml(item.id)}">${escapeHtml(previewJson)}</pre>
+            </div>
+          </article>`;
+      }
+
+      el.filterTabs.addEventListener("click", (e) => {
+        const btn = e.target.closest(".tab-btn");
+        if (!btn) return;
+        state.filter = btn.dataset.filter;
+        renderAll();
+      });
+
+      el.searchInput.addEventListener("input", () => {
+        state.search = el.searchInput.value;
+        renderAll();
+      });
+
+      el.btnBatchLocal.addEventListener("click", () => {
+        if (!state.analysis) return;
+        for (const item of state.analysis.items) {
+          if (item.bahaIdConflict) item.bahaIdConflict.choice = "local";
+          for (const c of item.conflicts) c.choice = "local";
+        }
+        renderAll();
+        showToast("已將所有衝突切換為「採納本地快取」");
+      });
+
+      el.btnBatchCloud.addEventListener("click", () => {
+        if (!state.analysis) return;
+        for (const item of state.analysis.items) {
+          if (item.bahaIdConflict) item.bahaIdConflict.choice = "cloud";
+          for (const c of item.conflicts) c.choice = "cloud";
+        }
+        renderAll();
+        showToast("已將所有衝突切換為「採納雲端」");
+      });
+
+      el.btnResetAll.addEventListener("click", () => {
+        if (!state.cloudDb || !state.localDb) return;
+        state.analysis = analyzeMerge(state.cloudDb, state.localDb);
+        renderAll();
+        showToast("已重設所有決議為預設狀態");
+      });
+
+      el.entryList.addEventListener("click", (e) => {
+        const btn = e.target.closest("button[data-action]");
+        if (!btn || !state.analysis) return;
+        const action = btn.dataset.action;
+        const id = btn.dataset.id;
+        const item = state.analysis.items.find((i) => i.id === id);
+        if (!item) return;
+
+        if (action === "toggle-exclude") {
+          item.excluded = !item.excluded;
+          renderAll();
+        } else if (action === "toggle-preview") {
+          const pre = document.getElementById(`preview-${id}`);
+          if (pre) pre.classList.toggle("open");
+        } else if (action === "baha-choice") {
+          item.bahaIdConflict.choice = btn.dataset.choice;
+          renderAll();
+        } else if (action === "conflict-choice") {
+          const idx = Number(btn.dataset.idx);
+          item.conflicts[idx].choice = btn.dataset.choice;
+          renderAll();
+        } else if (action === "conflict-edit") {
+          const idx = Number(btn.dataset.idx);
+          const c = item.conflicts[idx];
+          const cur = c.valueType === "json" ? JSON.stringify(resolveConflictValue(c)) : String(resolveConflictValue(c));
+          const input = window.prompt(`編輯 ${c.label} 的數值：`, cur);
+          if (input === null) return;
+          try {
+            c.editedVal = parseEditedValue(input, c.valueType);
+            c.choice = "edit";
+            renderAll();
+          } catch (err) {
+            showToast(`輸入格式錯誤: ${err.message}`);
+          }
+        } else if (action === "ep-edit") {
+          const ep = btn.dataset.ep;
+          const resolved = resolveEntry(item);
+          const cur = resolved?.sources?.baha?.episodes?.[ep] ?? "";
+          const input = window.prompt(`編輯第 ${ep} 集 SN：`, String(cur));
+          if (input === null) return;
+          const num = Number(input);
+          if (!Number.isFinite(num)) {
+            showToast("SN 必須為有效數字");
+            return;
+          }
+          item.editedEpisodes[ep] = num;
+          renderAll();
+        } else if (action === "ep-toggle-del") {
+          const ep = btn.dataset.ep;
+          if (item.deletedEpisodes.has(ep)) {
+            item.deletedEpisodes.delete(ep);
+          } else {
+            item.deletedEpisodes.add(ep);
+          }
+          renderAll();
+        }
+      });
+
+      function downloadFile(filename, content, mime) {
+        const blob = new Blob([content], { type: mime });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+      }
+
+      el.btnDownloadJson.addEventListener("click", () => {
+        if (!state.analysis) return;
+        const text = formatAnimeDatabase(buildMergedDatabase(state.analysis));
+        downloadFile("anime-data.json", text, "application/json;charset=utf-8");
+        showToast("已下載 anime-data.json");
+      });
+
+      el.btnCopyJson.addEventListener("click", async () => {
+        if (!state.analysis) return;
+        const text = formatAnimeDatabase(buildMergedDatabase(state.analysis));
+        try {
+          await navigator.clipboard.writeText(text);
+          showToast("已複製合併後的 JSON 至剪貼簿");
+        } catch {
+          showToast("無法存取剪貼簿，請改用下載功能");
+        }
+      });
+
+      el.btnExportSummaryMd.addEventListener("click", () => {
+        if (!state.analysis) return;
+        const md = formatSummaryMarkdown(buildDiffSummary(state.analysis));
+        downloadFile("merge-summary.md", md, "text/markdown;charset=utf-8");
+        showToast("已匯出 merge-summary.md");
+      });
+
+      el.btnExportSummaryJson.addEventListener("click", () => {
+        if (!state.analysis) return;
+        const summary = JSON.stringify(buildDiffSummary(state.analysis), null, 2) + "\n";
+        downloadFile("merge-summary.json", summary, "application/json;charset=utf-8");
+        showToast("已匯出 merge-summary.json");
+      });
+    })(typeof window !== "undefined" ? window : globalThis);
+  </script>
+</body>
+</html>

@@ -1,0 +1,513 @@
+{
+  "tracked_baha": {
+    "125975": {
+      "bahaId": 125975,
+      "sn": 51867,
+      "aniListIds": [
+        152677
+      ],
+      "statuses": [
+        "RELEASING"
+      ],
+      "updatedAt": "2026-12-19T06:05:44.086272+00:00",
+      "refSn": 114189,
+      "episodeText": "共11集"
+    },
+    "129331": {
+      "bahaId": 129331,
+      "sn": 51689,
+      "aniListIds": [
+        159042
+      ],
+      "statuses": [
+        "FINISHED"
+      ],
+      "updatedAt": "2026-12-19T06:08:36.784756+00:00",
+      "refSn": 114195,
+      "episodeText": "共12集"
+    },
+    "137069": {
+      "bahaId": 137069,
+      "sn": 51871,
+      "aniListIds": [
+        172192
+      ],
+      "statuses": [
+        "RELEASING"
+      ],
+      "updatedAt": "2026-12-19T06:05:34.338565+00:00",
+      "refSn": 114193,
+      "episodeText": "共11集"
+    },
+    "138501": {
+      "bahaId": 138501,
+      "sn": 51865,
+      "aniListIds": [
+        176314
+      ],
+      "statuses": [
+        "RELEASING"
+      ],
+      "updatedAt": "2026-12-19T06:05:39.484404+00:00",
+      "refSn": 114194,
+      "episodeText": "共11集"
+    },
+    "140275": {
+      "bahaId": 140275,
+      "sn": 51872,
+      "aniListIds": [
+        178868
+      ],
+      "statuses": [
+        "RELEASING"
+      ],
+      "updatedAt": "2026-12-19T06:05:36.913070+00:00",
+      "refSn": 114191,
+      "episodeText": "共10集"
+    },
+    "142896": {
+      "bahaId": 142896,
+      "sn": 51822,
+      "aniListIds": [
+        160803
+      ],
+      "statuses": [
+        "RELEASING"
+      ],
+      "updatedAt": "2026-12-19T06:06:13.379914+00:00",
+      "refSn": 114218,
+      "episodeText": "共11集"
+    },
+    "143064": {
+      "bahaId": 143064,
+      "sn": 51574,
+      "aniListIds": [
+        185756
+      ],
+      "statuses": [
+        "FINISHED"
+      ],
+      "updatedAt": "2026-12-19T06:08:39.374523+00:00",
+      "refSn": 114215,
+      "episodeText": "共12集"
+    },
+    "143583": {
+      "bahaId": 143583,
+      "sn": 51797,
+      "aniListIds": [
+        186541
+      ],
+      "statuses": [
+        "RELEASING"
+      ],
+      "updatedAt": "2026-12-19T06:06:44.590491+00:00",
+      "refSn": 114212,
+      "episodeText": "共11集"
+    },
+    "143816": {
+      "bahaId": 143816,
+      "sn": 51881,
+      "aniListIds": [
+        186742
+      ],
+      "statuses": [
+        "RELEASING"
+      ],
+      "updatedAt": "2026-12-19T06:05:18.824972+00:00",
+      "refSn": 114202,
+      "episodeText": "共10集"
+    },
+    "144043": {
+      "bahaId": 144043,
+      "sn": 51775,
+      "aniListIds": [
+        187316
+      ],
+      "statuses": [
+        "RELEASING"
+      ],
+      "updatedAt": "2026-12-19T06:07:20.456282+00:00",
+      "refSn": 114204,
+      "episodeText": "共11集"
+    },
+    "144110": {
+      "bahaId": 144110,
+      "sn": 51772,
+      "aniListIds": [
+        187402
+      ],
+      "statuses": [
+        "RELEASING"
+      ],
+      "updatedAt": "2026-12-19T06:07:23.077118+00:00",
+      "refSn": 114205,
+      "episodeText": "共12集"
+    },
+    "144986": {
+      "bahaId": 144986,
+      "sn": 51813,
+      "aniListIds": [
+        191656
+      ],
+      "statuses": [
+        "RELEASING"
+      ],
+      "updatedAt": "2026-12-19T06:06:32.002713+00:00",
+      "refSn": 114209,
+      "episodeText": "共10集"
+    },
+    "146146": {
+      "bahaId": 146146,
+      "sn": 51777,
+      "aniListIds": [
+        195604
+      ],
+      "statuses": [
+        "RELEASING"
+      ],
+      "updatedAt": "2026-12-19T06:07:17.925075+00:00",
+      "refSn": 114206,
+      "episodeText": "共11集"
+    },
+    "146157": {
+      "bahaId": 146157,
+      "sn": 51919,
+      "aniListIds": [
+        195571
+      ],
+      "statuses": [
+        "RELEASING"
+      ],
+      "updatedAt": "2026-12-19T06:05:15.488857+00:00",
+      "refSn": 114203,
+      "episodeText": "共10集"
+    },
+    "147362": {
+      "bahaId": 147362,
+      "sn": 51868,
+      "aniListIds": [
+        199068
+      ],
+      "statuses": [
+        "RELEASING"
+      ],
+      "updatedAt": "2026-12-19T06:05:28.273814+00:00",
+      "refSn": 114220,
+      "episodeText": "共12集"
+    },
+    "147753": {
+      "bahaId": 147753,
+      "sn": 51850,
+      "aniListIds": [
+        200294
+      ],
+      "statuses": [
+        "RELEASING"
+      ],
+      "updatedAt": "2026-12-19T06:06:18.527413+00:00",
+      "refSn": 114182,
+      "episodeText": "共11集"
+    },
+    "147781": {
+      "bahaId": 147781,
+      "sn": 51800,
+      "aniListIds": [
+        200455
+      ],
+      "statuses": [
+        "RELEASING"
+      ],
+      "updatedAt": "2026-12-19T06:06:40.964343+00:00",
+      "refSn": 114214,
+      "episodeText": "共11集"
+    },
+    "148138": {
+      "bahaId": 148138,
+      "sn": 51790,
+      "aniListIds": [
+        202079
+      ],
+      "statuses": [
+        "RELEASING"
+      ],
+      "updatedAt": "2026-12-19T06:07:09.432672+00:00",
+      "refSn": 114211,
+      "episodeText": "共11集"
+    },
+    "148164": {
+      "bahaId": 148164,
+      "sn": 51787,
+      "aniListIds": [
+        202250
+      ],
+      "statuses": [
+        "RELEASING"
+      ],
+      "updatedAt": "2026-12-19T06:06:53.354059+00:00",
+      "refSn": 114210,
+      "episodeText": "共11集"
+    },
+    "148362": {
+      "bahaId": 148362,
+      "sn": 51930,
+      "aniListIds": [
+        179876
+      ],
+      "statuses": [
+        "RELEASING"
+      ],
+      "updatedAt": "2026-12-19T06:05:06.594229+00:00",
+      "refSn": 114188,
+      "episodeText": "共10集"
+    },
+    "148486": {
+      "bahaId": 148486,
+      "sn": 51901,
+      "aniListIds": [
+        199594
+      ],
+      "statuses": [
+        "RELEASING"
+      ],
+      "updatedAt": "2026-12-19T06:05:21.826062+00:00",
+      "refSn": 114227,
+      "episodeText": "共11集"
+    },
+    "149012": {
+      "bahaId": 149012,
+      "sn": 51764,
+      "aniListIds": [
+        216557
+      ],
+      "statuses": [
+        "RELEASING"
+      ],
+      "updatedAt": "2026-12-19T06:07:15.154482+00:00",
+      "refSn": 114201,
+      "episodeText": "共12集"
+    },
+    "149241": {
+      "bahaId": 149241,
+      "sn": 51873,
+      "aniListIds": [
+        205909
+      ],
+      "statuses": [
+        "RELEASING"
+      ],
+      "updatedAt": "2026-12-19T06:05:12.936255+00:00",
+      "refSn": 114200,
+      "episodeText": "共11集"
+    },
+    "149262": {
+      "bahaId": 149262,
+      "sn": 51890,
+      "aniListIds": [
+        205896
+      ],
+      "statuses": [
+        "RELEASING"
+      ],
+      "updatedAt": "2026-12-19T06:05:09.920665+00:00",
+      "refSn": 114217,
+      "episodeText": "共10集"
+    },
+    "149355": {
+      "bahaId": 149355,
+      "sn": 51705,
+      "aniListIds": [
+        206401
+      ],
+      "statuses": [
+        "FINISHED"
+      ],
+      "updatedAt": "2026-12-19T06:08:30.105213+00:00",
+      "refSn": 114196,
+      "episodeText": "共12集"
+    },
+    "149516": {
+      "bahaId": 149516,
+      "sn": 51844,
+      "aniListIds": [
+        206949
+      ],
+      "statuses": [
+        "RELEASING"
+      ],
+      "updatedAt": "2026-12-19T06:06:10.696366+00:00",
+      "refSn": 114186,
+      "episodeText": "共11集"
+    },
+    "149687": {
+      "bahaId": 149687,
+      "sn": 51856,
+      "aniListIds": [
+        207329
+      ],
+      "statuses": [
+        "RELEASING"
+      ],
+      "updatedAt": "2026-12-19T06:06:15.934102+00:00",
+      "refSn": 114184,
+      "episodeText": "共11集"
+    },
+    "150292": {
+      "bahaId": 150292,
+      "sn": 51819,
+      "aniListIds": [
+        209219
+      ],
+      "statuses": [
+        "RELEASING"
+      ],
+      "updatedAt": "2026-12-19T06:06:29.119612+00:00",
+      "refSn": 114181,
+      "episodeText": "共11集"
+    },
+    "150359": {
+      "bahaId": 150359,
+      "sn": 51816,
+      "aniListIds": [
+        207191
+      ],
+      "statuses": [
+        "RELEASING"
+      ],
+      "updatedAt": "2026-12-19T06:06:26.529676+00:00",
+      "refSn": 114180,
+      "episodeText": "共11集"
+    },
+    "150438": {
+      "bahaId": 150438,
+      "sn": 51847,
+      "aniListIds": [
+        209502
+      ],
+      "statuses": [
+        "RELEASING"
+      ],
+      "updatedAt": "2026-12-19T06:06:21.898708+00:00",
+      "refSn": 114187,
+      "episodeText": "共11集"
+    },
+    "150486": {
+      "bahaId": 150486,
+      "sn": 51779,
+      "aniListIds": [
+        209562
+      ],
+      "statuses": [
+        "RELEASING"
+      ],
+      "updatedAt": "2026-12-19T06:06:47.258335+00:00",
+      "refSn": 114207,
+      "episodeText": "共11集"
+    },
+    "150697": {
+      "bahaId": 150697,
+      "sn": 51696,
+      "aniListIds": [
+        194835,
+        204650
+      ],
+      "statuses": [
+        "FINISHED",
+        "FINISHED"
+      ],
+      "updatedAt": "2026-12-19T06:08:34.136097+00:00",
+      "refSn": 114199,
+      "episodeText": "共14集"
+    },
+    "151278": {
+      "bahaId": 151278,
+      "sn": 51866,
+      "aniListIds": [
+        211778
+      ],
+      "statuses": [
+        "RELEASING"
+      ],
+      "updatedAt": "2026-12-19T06:05:52.101297+00:00",
+      "refSn": 114190,
+      "episodeText": "共11集"
+    },
+    "151577": {
+      "bahaId": 151577,
+      "sn": 51761,
+      "aniListIds": [
+        212144
+      ],
+      "statuses": [
+        "FINISHED"
+      ],
+      "updatedAt": "2026-12-19T06:07:26.440039+00:00",
+      "refSn": 114198,
+      "episodeText": "共12集"
+    },
+    "151823": {
+      "bahaId": 151823,
+      "sn": 51914,
+      "aniListIds": [
+        212503
+      ],
+      "statuses": [
+        "RELEASING"
+      ],
+      "updatedAt": "2026-12-19T06:05:25.067287+00:00",
+      "refSn": 114197,
+      "episodeText": "共11集"
+    },
+    "152136": {
+      "bahaId": 152136,
+      "sn": 51870,
+      "aniListIds": [
+        213068
+      ],
+      "statuses": [
+        "RELEASING"
+      ],
+      "updatedAt": "2026-12-19T06:05:30.951964+00:00",
+      "refSn": 114192,
+      "episodeText": "共11集"
+    },
+    "153870": {
+      "bahaId": 153870,
+      "sn": 51826,
+      "aniListIds": [
+        218011
+      ],
+      "statuses": [
+        "RELEASING"
+      ],
+      "updatedAt": "2026-12-19T06:06:59.886280+00:00",
+      "refSn": 114219,
+      "episodeText": "共11集"
+    },
+    "153887": {
+      "bahaId": 153887,
+      "sn": 51853,
+      "aniListIds": [
+        187990
+      ],
+      "statuses": [
+        "RELEASING"
+      ],
+      "updatedAt": "2026-12-19T06:06:08.040810+00:00",
+      "refSn": 114183,
+      "episodeText": "共10集"
+    },
+    "155759": {
+      "bahaId": 155759,
+      "sn": 53246,
+      "aniListIds": [
+        214593
+      ],
+      "statuses": [
+        "RELEASING"
+      ],
+      "updatedAt": "2026-12-19T06:06:37.000809+00:00",
+      "refSn": 114258,
+      "episodeText": "共9集"
+    }
+  }
+}

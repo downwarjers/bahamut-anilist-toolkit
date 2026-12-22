@@ -1,0 +1,17 @@
+{
+  "mode": "latest",
+  "recent_months": 3,
+  "latest_pages": 10,
+  "input_dir": "data/input",
+  "output_dir": "data/output",
+  "output_path": "data/output/anime-data.json",
+  "unmatched_path": "data/output/unmatched.json",
+  "state_path": "data/output/crawler_state.json",
+  "match_tolerance_days": 2,
+  "search_range_days": 10,
+  "baha_request_delay_sec": 1.0,
+  "anilist_request_delay_sec": 0.75,
+  "mal_request_delay_sec": 1.5,
+  "fetch_syoboi": true,
+  "max_retries": 5
+}

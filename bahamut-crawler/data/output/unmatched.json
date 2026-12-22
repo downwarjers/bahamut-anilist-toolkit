@@ -1,0 +1,33 @@
+[
+  {
+    "bahaId": 135738,
+    "sn": 114208,
+    "bahaTitle": "魔法★探險家",
+    "nameJp": "マジカル★エクスプローラー",
+    "nameEn": "Magical Explorer",
+    "site": "majieku.com",
+    "dateJP": {
+      "year": 2026,
+      "month": 10,
+      "day": 3
+    },
+    "dateTW": {
+      "year": 2026,
+      "month": 10,
+      "day": 4
+    },
+    "candidates": [
+      {
+        "aniListId": 169581,
+        "native": "マジカル★エクスプローラー　エロゲの友人キャラに転生したけど、ゲーム知識使って自由に生きる",
+        "romaji": "Magical★Explorer: Eroge no Yuujin Chara ni Tensei Shitakedo, Game Chishiki Tsukatte Jiyuu ni Ikiru",
+        "startDate": {
+          "year": 2026,
+          "month": 9,
+          "day": 27
+        },
+        "format": "ONA"
+      }
+    ]
+  }
+]

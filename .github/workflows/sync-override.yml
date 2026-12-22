@@ -1,0 +1,81 @@
+name: Sync Manual Overrides
+
+on:
+  repository_dispatch:
+    types: [sync-manual-override]
+  workflow_dispatch:
+    inputs:
+      payload_json:
+        description: 'Manual override JSON payload (MappingDatabase or entry array)'
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: main-db-write
+  cancel-in-progress: false
+
+env:
+  CRAWLER_DIR: bahamut-crawler
+  CRAWLER_DB: bahamut-crawler/data/output/anime-data.json
+  OVERRIDES_DB: bahamut-anime-to-anilist-sync/data/manual-overrides.json
+  OUTPUT_DB: bahamut-anime-to-anilist-sync/data/anime-info.json
+
+jobs:
+  merge-and-rebuild:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+          cache-dependency-glob: bahamut-crawler/pyproject.toml
+
+      - name: Install Python dependencies
+        working-directory: ${{ env.CRAWLER_DIR }}
+        run: uv sync --frozen || uv sync
+
+      - name: Write override payload to temp file
+        env:
+          DISPATCH_PAYLOAD: ${{ toJSON(github.event.client_payload.entries) }}
+          MANUAL_PAYLOAD: ${{ github.event.inputs.payload_json }}
+        run: |
+          python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+
+          raw = os.environ.get("MANUAL_PAYLOAD") or os.environ.get("DISPATCH_PAYLOAD") or "{}"
+          data = json.loads(raw)
+          Path("/tmp/override_payload.json").write_text(
+              json.dumps(data, ensure_ascii=False, indent=2),
+              encoding="utf-8",
+          )
+          PY
+
+      - name: Merge overrides and rebuild anime-info.json
+        working-directory: ${{ env.CRAWLER_DIR }}
+        run: |
+          uv run python scripts/build_db.py \
+            --crawler-db "${{ github.workspace }}/${{ env.CRAWLER_DB }}" \
+            --overrides "${{ github.workspace }}/${{ env.OVERRIDES_DB }}" \
+            --output "${{ github.workspace }}/${{ env.OUTPUT_DB }}" \
+            --merge-override-file /tmp/override_payload.json
+
+      - name: Commit and push updated database
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "${{ env.OVERRIDES_DB }}" "${{ env.OUTPUT_DB }}"
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+            exit 0
+          fi
+          git commit -m "feat(data): sync manual overrides from bahamut-sync"
+          git push origin main

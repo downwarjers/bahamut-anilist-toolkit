@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Node.js / pnpm
+node_modules/
+bahamut-anime-to-anilist-sync/bahamut-sync/dist/
+
+# Logs & temp
+*.log
+.tmp/
+tmp/
+bahamut-crawler/data/output/archive/
+
+# Secrets & local env
+.env
+.env.*
+!.env.example
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
