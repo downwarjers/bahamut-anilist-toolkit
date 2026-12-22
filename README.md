@@ -50,6 +50,8 @@ flowchart TD
 
 - [`.github/workflows/weekly-crawler.yml`](./.github/workflows/weekly-crawler.yml)：每週定時執行 `latest` 增量爬蟲，並以單一滾動 PR (`bot/crawler-update`) 附上新增作品、集數更新與 `unmatched` 清單供確認後合併。亦支援手動觸發並指定 `mode`、`pages` 或 `sn`。
 - [`.github/workflows/sync-override.yml`](./.github/workflows/sync-override.yml)：接收來自腳本維護者模式的 `repository_dispatch` (`sync-manual-override`)，將手動修正合併進 `manual-overrides.json` 後重建 `anime-info.json` 並推送至 `main`。
+- [`.github/workflows/deploy-pages.yml`](./.github/workflows/deploy-pages.yml)：僅部署 [`anilist-auth.html`](./bahamut-anime-to-anilist-sync/anilist-auth.html) 至 GitHub Pages，供 AniList OAuth 一鍵授權作為 Redirect URL 使用：
+  - `https://downwarjers.github.io/bahamut-anilist-toolkit/anilist-auth.html`
 
 ## 本機開發與測試
 
