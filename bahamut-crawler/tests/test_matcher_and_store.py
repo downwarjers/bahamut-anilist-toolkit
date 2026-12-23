@@ -124,7 +124,7 @@ def test_merge_entries_preserves_skips_and_mappings(tmp_path: Path):
         "52099": {"bahaEp": "12.5", "type": "RECAP"}
     }
 
-    out_file = tmp_path / "anime-data.json"
+    out_file = tmp_path / "anime-mappings.json"
     save_anime_data(out_file, updated_db)
     loaded = json.loads(out_file.read_text(encoding="utf-8"))
     assert list(loaded.keys()) == ["98"]
@@ -153,7 +153,7 @@ def test_save_anime_data_sorts_all_keys(tmp_path: Path):
             "sources": {"baha": {"bahaId": 10, "episodes": {"2": 2, "1": 1}}},
         },
     }
-    out_file = tmp_path / "anime-data.json"
+    out_file = tmp_path / "anime-mappings.json"
     save_anime_data(out_file, db)
     loaded = json.loads(out_file.read_text(encoding="utf-8"))
 
@@ -209,8 +209,8 @@ def test_resolve_base_input_path(tmp_path: Path):
     input_dir.mkdir(parents=True)
     output_dir.mkdir(parents=True)
 
-    output_file = output_dir / "anime-data.json"
-    input_file = input_dir / "anime-data.json"
+    output_file = output_dir / "anime-mappings.json"
+    input_file = input_dir / "anime-mappings.json"
 
     assert resolve_base_input_path("auto", input_dir, output_file) == output_file
 

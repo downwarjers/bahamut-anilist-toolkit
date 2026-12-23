@@ -96,7 +96,9 @@ export function SettingsTab() {
   };
 
   const handleLogout = (): void => {
-    if (!confirm('確定要登出嗎？Token 將被清除。')) return;
+    if (!confirm('確定要登出嗎？Token 將被清除。')) {
+      return;
+    }
     settings.setToken('');
     setTokenInput('');
     session.cachedViewer.value = null;
@@ -132,12 +134,12 @@ export function SettingsTab() {
     const blobUrl = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = blobUrl;
-    a.download = 'format.json';
+    a.download = 'anime-mappings.json';
     document.body.appendChild(a);
     a.click();
     a.remove();
     URL.revokeObjectURL(blobUrl);
-    ui.showToast('💾 已匯出 format.json');
+    ui.showToast('💾 已匯出 anime-mappings.json');
   };
 
   const handleImport = (): void => {
@@ -189,9 +191,13 @@ export function SettingsTab() {
     }
     settings.setSyncMode(syncMode);
     const secNum = parseInt(customSec, 10);
-    if (!Number.isNaN(secNum)) settings.setCustomSec(secNum);
+    if (!Number.isNaN(secNum)) {
+      settings.setCustomSec(secNum);
+    }
     const pctNum = parseInt(customPct, 10);
-    if (!Number.isNaN(pctNum)) settings.setCustomPct(pctNum);
+    if (!Number.isNaN(pctNum)) {
+      settings.setCustomPct(pctNum);
+    }
     settings.setOverrideMode(overrideMode);
     settings.setShowInlineInfo(showInlineInfo);
     settings.setMappingDbUrl(mappingDbUrl);
@@ -468,7 +474,7 @@ export function SettingsTab() {
             id="set-mapping-db-url"
             type="url"
             class="al-input al-text-sm al-flex-1"
-            placeholder="遠端 format.json URL (https://...)"
+            placeholder="遠端 anime-mappings.json URL (https://...)"
             value={mappingDbUrl}
             onInput={(e) => setMappingDbUrl((e.target as HTMLInputElement).value)}
           />
@@ -498,14 +504,14 @@ export function SettingsTab() {
             class="al-btn al-btn-outline al-btn-sm"
             onClick={handleExportDownload}
           >
-            匯出本地 format.json (下載)
+            匯出本地 anime-mappings.json (下載)
           </button>
           <button
             id="btn-export-copy"
             class="al-btn al-btn-outline al-btn-sm"
             onClick={() => {
               copyToClipboard(repo.exportLocalJson(true));
-              ui.showToast('📋 已複製本地 format.json');
+              ui.showToast('📋 已複製本地 anime-mappings.json');
             }}
           >
             複製本地 JSON
@@ -525,7 +531,7 @@ export function SettingsTab() {
 
         <details style={{ borderTop: '1px dashed var(--al-border)', paddingTop: '8px' }}>
           <summary class="al-text-xs al-link" style={{ cursor: 'pointer' }}>
-            匯入 format.json
+            匯入 anime-mappings.json
           </summary>
           <div class="al-flex al-flex-col al-gap-2 al-mt-2">
             <div class="al-flex al-items-center al-gap-2">
@@ -536,7 +542,9 @@ export function SettingsTab() {
                 class="al-text-xs al-flex-1"
                 onChange={(e) => {
                   const file = (e.target as HTMLInputElement).files?.[0];
-                  if (!file) return;
+                  if (!file) {
+                    return;
+                  }
                   const reader = new FileReader();
                   reader.onload = () => {
                     if (typeof reader.result === 'string') {
@@ -565,7 +573,7 @@ export function SettingsTab() {
               id="inp-import-json"
               class="al-input al-text-xs"
               rows={4}
-              placeholder="貼上 format.json 內容，或從上方選擇檔案..."
+              placeholder="貼上 anime-mappings.json 內容，或從上方選擇檔案..."
               value={importJson}
               onInput={(e) => setImportJson((e.target as HTMLTextAreaElement).value)}
             />
@@ -588,10 +596,13 @@ export function SettingsTab() {
           </summary>
           <div class="al-flex al-flex-col al-gap-2 al-mt-2">
             <div class="al-text-xs al-text-sub">
-              僅供資料庫維護者使用。Token 僅儲存在本地瀏覽器 <code>GM_setValue</code>，不會外洩。
+              僅供資料庫維護者使用。Token 僅儲存在本地瀏覽器 <code>GM_setValue</code>。
             </div>
             <div>
-              <label class="al-text-xs al-text-sub" style={{ display: 'block', marginBottom: '4px' }}>
+              <label
+                class="al-text-xs al-text-sub"
+                style={{ display: 'block', marginBottom: '4px' }}
+              >
                 目標 Repository (owner/repo)
               </label>
               <input
@@ -604,7 +615,10 @@ export function SettingsTab() {
               />
             </div>
             <div>
-              <label class="al-text-xs al-text-sub" style={{ display: 'block', marginBottom: '4px' }}>
+              <label
+                class="al-text-xs al-text-sub"
+                style={{ display: 'block', marginBottom: '4px' }}
+              >
                 GitHub Fine-grained PAT (需 Contents / Actions 寫入權限)
               </label>
               <div class="al-flex al-items-center al-gap-2">
@@ -622,7 +636,7 @@ export function SettingsTab() {
                   onClick={() => setShowGithubPat((prev) => !prev)}
                   title={showGithubPat ? '隱藏 Token' : '顯示 Token'}
                 >
-                  {showGithubPat ? <EyeOffIcon /> : <EyeOpenIcon />}
+                  {showGithubPat ? <EyeOpenIcon /> : <EyeOffIcon />}
                 </button>
               </div>
             </div>

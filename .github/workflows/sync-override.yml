@@ -19,9 +19,9 @@ concurrency:
 
 env:
   CRAWLER_DIR: bahamut-crawler
-  CRAWLER_DB: bahamut-crawler/data/output/anime-data.json
+  CRAWLER_DB: bahamut-crawler/data/output/anime-mappings.json
   OVERRIDES_DB: bahamut-anime-to-anilist-sync/data/manual-overrides.json
-  OUTPUT_DB: bahamut-anime-to-anilist-sync/data/anime-info.json
+  OUTPUT_DB: bahamut-anime-to-anilist-sync/data/anime-mappings.json
 
 jobs:
   merge-and-rebuild:
@@ -59,7 +59,7 @@ jobs:
           )
           PY
 
-      - name: Merge overrides and rebuild anime-info.json
+      - name: Merge overrides and rebuild anime-mappings.json
         working-directory: ${{ env.CRAWLER_DIR }}
         run: |
           uv run python scripts/build_db.py \

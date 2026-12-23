@@ -22,7 +22,7 @@ function Resolve-PythonRunner {
 }
 
 $runner = Resolve-PythonRunner
-$inputDb = Join-Path $ScriptDir "data\input\anime-data.json"
+$inputDb = Join-Path $ScriptDir "data\input\anime-mappings.json"
 $baseSource = "auto"
 
 Write-Host "=========================================" -ForegroundColor Cyan
@@ -34,7 +34,7 @@ Write-Host "輸出資料夾: data\output\"
 Write-Host ""
 
 if (Test-Path $inputDb) {
-    Write-Host "偵測到 data\input\anime-data.json，請選擇基底來源：" -ForegroundColor Yellow
+    Write-Host "偵測到 data\input\anime-mappings.json，請選擇基底來源：" -ForegroundColor Yellow
     Write-Host "  [1] 優先從 data\input\ 讀取 (auto，預設)"
     Write-Host "  [2] 從 data\output\ 接續更新 (output)"
     $baseChoice = Read-Host "請輸入選項 (1-2，直接按 Enter 使用預設 1)"

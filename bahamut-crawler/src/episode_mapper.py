@@ -76,7 +76,7 @@ def build_entry_from_media(
     existing_entry: dict[str, Any] | None = None,
     replace_episodes: bool = False,
 ) -> dict[str, Any]:
-    """Build a MappingEntry dict matching anime-data.json schema."""
+    """Build a MappingEntry dict matching anime-mappings.json schema."""
     existing_mappings = dict((existing_entry or {}).get("mappings") or {})
     if media.id_mal is not None:
         existing_mappings["malId"] = media.id_mal

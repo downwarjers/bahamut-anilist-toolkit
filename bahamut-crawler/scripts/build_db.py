@@ -52,7 +52,7 @@ def build_combined_db(
     crawler_db: dict[str, Any],
     overrides_db: dict[str, Any],
 ) -> dict[str, Any]:
-    """Build final anime-info.json by layering manual overrides on top of crawler DB."""
+    """Build final anime-mappings.json by layering manual overrides on top of crawler DB."""
     combined: dict[str, Any] = copy.deepcopy(crawler_db)
     override_schema, override_entries = extract_entries(overrides_db)
     if override_schema:
@@ -63,12 +63,12 @@ def build_combined_db(
 
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
-        description="Merge crawler DB and manual overrides into sorted anime-info.json",
+        description="Merge crawler DB and manual overrides into sorted anime-mappings.json",
     )
     parser.add_argument(
         "--crawler-db",
-        default="data/output/anime-data.json",
-        help="Path to crawler base JSON (default: data/output/anime-data.json)",
+        default="data/output/anime-mappings.json",
+        help="Path to crawler base JSON (default: data/output/anime-mappings.json)",
     )
     parser.add_argument(
         "--overrides",
@@ -77,8 +77,8 @@ def build_parser() -> argparse.ArgumentParser:
     )
     parser.add_argument(
         "--output",
-        default="data/output/anime-info.json",
-        help="Path to compiled output JSON (default: data/output/anime-info.json)",
+        default="data/output/anime-mappings.json",
+        help="Path to compiled output JSON (default: data/output/anime-mappings.json)",
     )
     parser.add_argument(
         "--merge-override-json",

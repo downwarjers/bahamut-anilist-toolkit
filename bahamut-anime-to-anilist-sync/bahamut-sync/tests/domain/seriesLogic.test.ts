@@ -72,7 +72,7 @@ describe('seriesLogic & seriesBuilder', () => {
       { sn: 12002, label: '14', numericEp: 14, isDecimal: false },
     ];
 
-    it('builds strict format.json entries without bahaStart and skips decimal episodes', () => {
+    it('builds strict anime-mappings.json entries without bahaStart and skips decimal episodes', () => {
       const chain: SeriesChainItem[] = [{ ...season1 }, { ...season2 }];
       calculateSeriesOffsets(chain, 16498, 1);
 

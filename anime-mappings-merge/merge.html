@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Bahamut Anime Data 視覺化合併工具</title>
+  <title>Bahamut Anime Mappings 視覺化合併工具</title>
   <style>
     :root {
       --bg: #0f1117;
@@ -524,14 +524,14 @@
   <div class="container">
     <header>
       <div>
-        <h1>Bahamut Anime Data 視覺化合併工具</h1>
-        <p>合併雲端基底 <code>anime-data.json</code> 與本地快取 <code>format.json</code>：自動聯集新增作品與集數，衝突預設採納本地快取並支援人工逐項覆寫與編輯。</p>
+        <h1>Bahamut Anime Mappings 視覺化合併工具</h1>
+        <p>合併雲端基底 <code>anime-mappings.json</code> 與本地快取 <code>anime-mappings.json</code>：自動聯集新增作品與集數，衝突預設採納本地快取並支援人工逐項覆寫與編輯。</p>
       </div>
       <div class="header-actions">
         <button id="btnCopyJson" disabled>複製 JSON</button>
         <button id="btnExportSummaryMd" disabled>匯出差異摘要 (.md)</button>
         <button id="btnExportSummaryJson" disabled>匯出差異摘要 (.json)</button>
-        <button id="btnDownloadJson" class="primary" disabled>下載 anime-data.json</button>
+        <button id="btnDownloadJson" class="primary" disabled>下載 anime-mappings.json</button>
       </div>
     </header>
 
@@ -540,7 +540,7 @@
         <div class="dropzone-head">
           <div>
             <span class="badge badge-cloud">雲端 / 基底 (Cloud Base)</span>
-            <strong style="margin-left: 6px;">anime-data.json</strong>
+            <strong style="margin-left: 6px;">anime-mappings.json</strong>
           </div>
           <button class="sm" id="btnClearCloud" style="display:none;">清除</button>
         </div>
@@ -550,14 +550,14 @@
           <button class="sm" onclick="document.getElementById('fileCloud').click()">選擇檔案</button>
           <button class="sm" id="btnTogglePasteCloud">貼上 JSON</button>
         </div>
-        <textarea class="paste-box" id="pasteCloud" placeholder="貼上雲端 anime-data.json 內容..."></textarea>
+        <textarea class="paste-box" id="pasteCloud" placeholder="貼上雲端 anime-mappings.json 內容..."></textarea>
       </div>
 
       <div class="dropzone" id="dropLocal">
         <div class="dropzone-head">
           <div>
             <span class="badge badge-local">本地快取 (Local Cache · 預設優先)</span>
-            <strong style="margin-left: 6px;">format.json</strong>
+            <strong style="margin-left: 6px;">anime-mappings.json</strong>
           </div>
           <button class="sm" id="btnClearLocal" style="display:none;">清除</button>
         </div>
@@ -567,7 +567,7 @@
           <button class="sm" onclick="document.getElementById('fileLocal').click()">選擇檔案</button>
           <button class="sm" id="btnTogglePasteLocal">貼上 JSON</button>
         </div>
-        <textarea class="paste-box" id="pasteLocal" placeholder="貼上本地快取 format.json 內容..."></textarea>
+        <textarea class="paste-box" id="pasteLocal" placeholder="貼上本地快取 anime-mappings.json 內容..."></textarea>
       </div>
     </section>
 
@@ -617,7 +617,7 @@
 
     <main id="entryList" class="entry-list">
       <div class="empty-state">
-        請載入左側「雲端 <code>anime-data.json</code>」與右側「本地快取 <code>format.json</code>」以開始比對與合併。
+        請載入左側「雲端 <code>anime-mappings.json</code>」與右側「本地快取 <code>anime-mappings.json</code>」以開始比對與合併。
       </div>
     </main>
   </div>
@@ -1235,7 +1235,7 @@
 
       function formatSummaryMarkdown(summary) {
         const lines = [
-          "# Anime Data 合併差異摘要",
+          "# Anime Mappings 合併差異摘要",
           "",
           `- 產生時間: ${summary.generatedAt}`,
           `- 輸出總筆數: ${summary.counts.totalOutput}`,
@@ -1458,7 +1458,7 @@
           state.analysis = null;
           el.statsBar.style.display = "none";
           el.toolbar.style.display = "none";
-          el.entryList.innerHTML = `<div class="empty-state">請載入左側「雲端 <code>anime-data.json</code>」與右側「本地快取 <code>format.json</code>」以開始比對與合併。</div>`;
+          el.entryList.innerHTML = `<div class="empty-state">請載入左側「雲端 <code>anime-mappings.json</code>」與右側「本地快取 <code>anime-mappings.json</code>」以開始比對與合併。</div>`;
           return;
         }
 
@@ -1823,8 +1823,8 @@
       el.btnDownloadJson.addEventListener("click", () => {
         if (!state.analysis) return;
         const text = formatAnimeDatabase(buildMergedDatabase(state.analysis));
-        downloadFile("anime-data.json", text, "application/json;charset=utf-8");
-        showToast("已下載 anime-data.json");
+        downloadFile("anime-mappings.json", text, "application/json;charset=utf-8");
+        showToast("已下載 anime-mappings.json");
       });
 
       el.btnCopyJson.addEventListener("click", async () => {

@@ -49,7 +49,7 @@ describe('MappingRepository & Valibot schemas', () => {
     repo = new MappingRepository(storage, new MockHttpClient());
   });
 
-  it('validates format.json database with Valibot and preserves $schema', () => {
+  it('validates anime-mappings.json database with Valibot and preserves $schema', () => {
     const raw: unknown = {
       $schema: 'https://example.com/schema/anilist-mapping-db.v1.json',
       '16498': sampleRemoteEntry,
@@ -101,7 +101,7 @@ describe('MappingRepository & Valibot schemas', () => {
     });
   });
 
-  it('exports and imports format.json in merge and replace modes', () => {
+  it('exports and imports anime-mappings.json in merge and replace modes', () => {
     repo.upsertEntry(sampleRemoteEntry);
     const exported = repo.exportLocalJson(false);
     const parsed = JSON.parse(exported) as MappingDatabase;

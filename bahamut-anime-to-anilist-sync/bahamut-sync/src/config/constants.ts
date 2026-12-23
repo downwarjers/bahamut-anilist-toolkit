@@ -116,7 +116,7 @@ export const CONSTANTS = {
     OVERRIDE_MODE: 'protect' as const,
     SHOW_INLINE_INFO: false,
     MAPPING_DB_URL:
-      'https://raw.githubusercontent.com/downwarjers/bahamut-anilist-toolkit/main/bahamut-anime-to-anilist-sync/data/anime-info.json',
+      'https://raw.githubusercontent.com/downwarjers/bahamut-anilist-toolkit/main/bahamut-anime-to-anilist-sync/data/anime-mappings.json',
     GITHUB_REPO: 'downwarjers/bahamut-anilist-toolkit',
   },
   GITHUB_DISPATCH_EVENT: 'sync-manual-override',

@@ -213,7 +213,7 @@ def run_crawler(args: argparse.Namespace) -> None:
     base_source = args.base_source or "auto"
 
     input_dir = resolve_path(config_dir, config.get("input_dir", "data/input"))
-    output_path = resolve_path(config_dir, args.output or config.get("output_path", "data/output/anime-data.json"))
+    output_path = resolve_path(config_dir, args.output or config.get("output_path", "data/output/anime-mappings.json"))
     unmatched_path = resolve_path(config_dir, args.unmatched or config.get("unmatched_path", "data/output/unmatched.json"))
     state_path = resolve_path(config_dir, args.state or config.get("state_path", "data/output/crawler_state.json"))
 
@@ -427,7 +427,7 @@ def run_crawler(args: argparse.Namespace) -> None:
 def build_parser() -> argparse.ArgumentParser:
     default_config = str((Path(__file__).resolve().parent / "config.json"))
     parser = argparse.ArgumentParser(
-        description="Crawl Bahamut Anime Crazy and generate/update AniList mapping anime-data.json"
+        description="Crawl Bahamut Anime Crazy and generate/update AniList mapping anime-mappings.json"
     )
     parser.add_argument("--mode", choices=["full", "recent", "latest"], help="Crawl mode (full, recent, or latest)")
     parser.add_argument("--months", type=int, help="Number of recent months to crawl in recent mode")
@@ -438,10 +438,10 @@ def build_parser() -> argparse.ArgumentParser:
         "--base-source",
         choices=["auto", "input", "output"],
         default="auto",
-        help="Where to read initial anime-data/crawler_state (default: auto)",
+        help="Where to read initial anime-mappings/crawler_state (default: auto)",
     )
     parser.add_argument("--config", default=default_config, help="Path to config.json")
-    parser.add_argument("--output", help="Override output anime-data.json path")
+    parser.add_argument("--output", help="Override output anime-mappings.json path")
     parser.add_argument("--unmatched", help="Override unmatched.json path")
     parser.add_argument("--state", help="Override crawler_state.json path")
     parser.add_argument("--limit", type=int, help="Max number of works to process (for testing)")

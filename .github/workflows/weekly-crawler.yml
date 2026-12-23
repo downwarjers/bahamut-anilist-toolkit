@@ -35,11 +35,11 @@ concurrency:
 
 env:
   CRAWLER_DIR: bahamut-crawler
-  CRAWLER_DB: bahamut-crawler/data/output/anime-data.json
+  CRAWLER_DB: bahamut-crawler/data/output/anime-mappings.json
   CRAWLER_STATE: bahamut-crawler/data/output/crawler_state.json
   UNMATCHED_JSON: bahamut-crawler/data/output/unmatched.json
   OVERRIDES_DB: bahamut-anime-to-anilist-sync/data/manual-overrides.json
-  OUTPUT_DB: bahamut-anime-to-anilist-sync/data/anime-info.json
+  OUTPUT_DB: bahamut-anime-to-anilist-sync/data/anime-mappings.json
 
 jobs:
   crawl-and-open-pr:
@@ -58,12 +58,12 @@ jobs:
         working-directory: ${{ env.CRAWLER_DIR }}
         run: uv sync --frozen || uv sync
 
-      - name: Snapshot previous anime-info.json
+      - name: Snapshot previous anime-mappings.json
         run: |
           if [ -f "${{ env.OUTPUT_DB }}" ]; then
-            cp "${{ env.OUTPUT_DB }}" /tmp/anime-info-before.json
+            cp "${{ env.OUTPUT_DB }}" /tmp/anime-mappings-before.json
           else
-            echo '{}' > /tmp/anime-info-before.json
+            echo '{}' > /tmp/anime-mappings-before.json
           fi
 
       - name: Run bahamut-crawler
@@ -80,7 +80,7 @@ jobs:
             uv run python main.py --mode latest --pages "$PAGES" --base-source output
           fi
 
-      - name: Rebuild layered anime-info.json
+      - name: Rebuild layered anime-mappings.json
         working-directory: ${{ env.CRAWLER_DIR }}
         run: |
           uv run python scripts/build_db.py \
@@ -92,7 +92,7 @@ jobs:
         working-directory: ${{ env.CRAWLER_DIR }}
         run: |
           uv run python scripts/pr_summary.py \
-            --before /tmp/anime-info-before.json \
+            --before /tmp/anime-mappings-before.json \
             --after "${{ github.workspace }}/${{ env.OUTPUT_DB }}" \
             --unmatched "${{ github.workspace }}/${{ env.UNMATCHED_JSON }}" \
             --output /tmp/pr-summary.md

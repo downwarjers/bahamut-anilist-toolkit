@@ -4,7 +4,7 @@
   "latest_pages": 10,
   "input_dir": "data/input",
   "output_dir": "data/output",
-  "output_path": "data/output/anime-data.json",
+  "output_path": "data/output/anime-mappings.json",
   "unmatched_path": "data/output/unmatched.json",
   "state_path": "data/output/crawler_state.json",
   "match_tolerance_days": 2,

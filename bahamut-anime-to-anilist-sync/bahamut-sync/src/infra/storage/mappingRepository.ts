@@ -368,7 +368,7 @@ export class MappingRepository implements MappingStorePort {
   ): { imported: number; skipped: number } {
     const parsed: unknown = JSON.parse(json);
     if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
-      throw new Error('Invalid format.json: root must be a JSON object');
+      throw new Error('Invalid anime-mappings.json: root must be a JSON object');
     }
 
     const record = parsed as Record<string, unknown>;

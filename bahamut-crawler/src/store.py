@@ -85,7 +85,7 @@ def merge_entries_into_db(
     db: dict[str, Any],
     new_entries: list[dict[str, Any]],
 ) -> tuple[dict[str, Any], int, int]:
-    """Incrementally merge new/updated entries into existing anime-data.json.
+    """Incrementally merge new/updated entries into existing anime-mappings.json.
 
     Preserves existing mappings (e.g., bangumiId, syoboiTid) and manual skips.
     Returns (updated_db, added_count, updated_count).

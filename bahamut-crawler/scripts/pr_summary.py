@@ -117,8 +117,8 @@ def generate_pr_summary(
 
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description="Generate Markdown PR summary for crawler updates")
-    parser.add_argument("--before", required=True, help="Path to previous anime-info.json / anime-data.json")
-    parser.add_argument("--after", required=True, help="Path to updated anime-info.json / anime-data.json")
+    parser.add_argument("--before", required=True, help="Path to previous anime-mappings.json")
+    parser.add_argument("--after", required=True, help="Path to updated anime-mappings.json")
     parser.add_argument("--unmatched", default="data/output/unmatched.json", help="Path to unmatched.json")
     parser.add_argument("--output", help="Optional output Markdown file path")
     return parser

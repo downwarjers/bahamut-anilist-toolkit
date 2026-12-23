@@ -413,7 +413,7 @@
       CUSTOM_PCT: 80,
       OVERRIDE_MODE: "protect",
       SHOW_INLINE_INFO: false,
-      MAPPING_DB_URL: "https://raw.githubusercontent.com/downwarjers/bahamut-anilist-toolkit/main/bahamut-anime-to-anilist-sync/data/anime-info.json",
+      MAPPING_DB_URL: "https://raw.githubusercontent.com/downwarjers/bahamut-anilist-toolkit/main/bahamut-anime-to-anilist-sync/data/anime-mappings.json",
       GITHUB_REPO: "downwarjers/bahamut-anilist-toolkit"
     },
     GITHUB_DISPATCH_EVENT: "sync-manual-override"
@@ -2018,7 +2018,7 @@
     importLocalJson(json, mode = "merge") {
       const parsed = JSON.parse(json);
       if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
-        throw new Error("Invalid format.json: root must be a JSON object");
+        throw new Error("Invalid anime-mappings.json: root must be a JSON object");
       }
       const record2 = parsed;
       let imported = 0;
@@ -5574,7 +5574,9 @@
       ui.showToast("⏳ 請在新視窗中完成授權...");
     };
     const handleLogout = () => {
-      if (!confirm("確定要登出嗎？Token 將被清除。")) return;
+      if (!confirm("確定要登出嗎？Token 將被清除。")) {
+        return;
+      }
       settings.setToken("");
       setTokenInput("");
       session.cachedViewer.value = null;
@@ -5607,12 +5609,12 @@
       const blobUrl = URL.createObjectURL(blob);
       const a2 = document.createElement("a");
       a2.href = blobUrl;
-      a2.download = "format.json";
+      a2.download = "anime-mappings.json";
       document.body.appendChild(a2);
       a2.click();
       a2.remove();
       URL.revokeObjectURL(blobUrl);
-      ui.showToast("💾 已匯出 format.json");
+      ui.showToast("💾 已匯出 anime-mappings.json");
     };
     const handleImport = () => {
       const raw = importJson.trim();
@@ -5659,9 +5661,13 @@
       }
       settings.setSyncMode(syncMode);
       const secNum = parseInt(customSec, 10);
-      if (!Number.isNaN(secNum)) settings.setCustomSec(secNum);
+      if (!Number.isNaN(secNum)) {
+        settings.setCustomSec(secNum);
+      }
       const pctNum = parseInt(customPct, 10);
-      if (!Number.isNaN(pctNum)) settings.setCustomPct(pctNum);
+      if (!Number.isNaN(pctNum)) {
+        settings.setCustomPct(pctNum);
+      }
       settings.setOverrideMode(overrideMode);
       settings.setShowInlineInfo(showInlineInfo);
       settings.setMappingDbUrl(mappingDbUrl);
@@ -5935,7 +5941,7 @@
               id: "set-mapping-db-url",
               type: "url",
               class: "al-input al-text-sm al-flex-1",
-              placeholder: "遠端 format.json URL (https://...)",
+              placeholder: "遠端 anime-mappings.json URL (https://...)",
               value: mappingDbUrl,
               onInput: (e2) => setMappingDbUrl(e2.target.value)
             }
@@ -5970,7 +5976,7 @@
               id: "btn-export-download",
               class: "al-btn al-btn-outline al-btn-sm",
               onClick: handleExportDownload,
-              children: "匯出本地 format.json (下載)"
+              children: "匯出本地 anime-mappings.json (下載)"
             }
           ),
           /* @__PURE__ */ u$2(
@@ -5980,7 +5986,7 @@
               class: "al-btn al-btn-outline al-btn-sm",
               onClick: () => {
                 copyToClipboard(repo.exportLocalJson(true));
-                ui.showToast("📋 已複製本地 format.json");
+                ui.showToast("📋 已複製本地 anime-mappings.json");
               },
               children: "複製本地 JSON"
             }
@@ -6000,7 +6006,7 @@
           )
         ] }),
         /* @__PURE__ */ u$2("details", { style: { borderTop: "1px dashed var(--al-border)", paddingTop: "8px" }, children: [
-          /* @__PURE__ */ u$2("summary", { class: "al-text-xs al-link", style: { cursor: "pointer" }, children: "匯入 format.json" }),
+          /* @__PURE__ */ u$2("summary", { class: "al-text-xs al-link", style: { cursor: "pointer" }, children: "匯入 anime-mappings.json" }),
           /* @__PURE__ */ u$2("div", { class: "al-flex al-flex-col al-gap-2 al-mt-2", children: [
             /* @__PURE__ */ u$2("div", { class: "al-flex al-items-center al-gap-2", children: [
               /* @__PURE__ */ u$2(
@@ -6013,7 +6019,9 @@
                   onChange: (e2) => {
                     var _a;
                     const file = (_a = e2.target.files) == null ? void 0 : _a[0];
-                    if (!file) return;
+                    if (!file) {
+                      return;
+                    }
                     const reader = new FileReader();
                     reader.onload = () => {
                       if (typeof reader.result === "string") {
@@ -6047,7 +6055,7 @@
                 id: "inp-import-json",
                 class: "al-input al-text-xs",
                 rows: 4,
-                placeholder: "貼上 format.json 內容，或從上方選擇檔案...",
+                placeholder: "貼上 anime-mappings.json 內容，或從上方選擇檔案...",
                 value: importJson,
                 onInput: (e2) => setImportJson(e2.target.value)
               }
@@ -6074,10 +6082,17 @@
                 /* @__PURE__ */ u$2("div", { class: "al-text-xs al-text-sub", children: [
                   "僅供資料庫維護者使用。Token 僅儲存在本地瀏覽器 ",
                   /* @__PURE__ */ u$2("code", { children: "GM_setValue" }),
-                  "，不會外洩。"
+                  "。"
                 ] }),
                 /* @__PURE__ */ u$2("div", { children: [
-                  /* @__PURE__ */ u$2("label", { class: "al-text-xs al-text-sub", style: { display: "block", marginBottom: "4px" }, children: "目標 Repository (owner/repo)" }),
+                  /* @__PURE__ */ u$2(
+                    "label",
+                    {
+                      class: "al-text-xs al-text-sub",
+                      style: { display: "block", marginBottom: "4px" },
+                      children: "目標 Repository (owner/repo)"
+                    }
+                  ),
                   /* @__PURE__ */ u$2(
                     "input",
                     {
@@ -6091,7 +6106,14 @@
                   )
                 ] }),
                 /* @__PURE__ */ u$2("div", { children: [
-                  /* @__PURE__ */ u$2("label", { class: "al-text-xs al-text-sub", style: { display: "block", marginBottom: "4px" }, children: "GitHub Fine-grained PAT (需 Contents / Actions 寫入權限)" }),
+                  /* @__PURE__ */ u$2(
+                    "label",
+                    {
+                      class: "al-text-xs al-text-sub",
+                      style: { display: "block", marginBottom: "4px" },
+                      children: "GitHub Fine-grained PAT (需 Contents / Actions 寫入權限)"
+                    }
+                  ),
                   /* @__PURE__ */ u$2("div", { class: "al-flex al-items-center al-gap-2", children: [
                     /* @__PURE__ */ u$2(
                       "input",
@@ -6111,7 +6133,7 @@
                         class: "al-btn al-btn-outline al-btn-sm",
                         onClick: () => setShowGithubPat((prev) => !prev),
                         title: showGithubPat ? "隱藏 Token" : "顯示 Token",
-                        children: showGithubPat ? /* @__PURE__ */ u$2(EyeOffIcon, {}) : /* @__PURE__ */ u$2(EyeOpenIcon, {})
+                        children: showGithubPat ? /* @__PURE__ */ u$2(EyeOpenIcon, {}) : /* @__PURE__ */ u$2(EyeOffIcon, {})
                       }
                     )
                   ] })
