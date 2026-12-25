@@ -1,33 +1,314 @@
 [
   {
-    "bahaId": 135738,
-    "sn": 114208,
-    "bahaTitle": "魔法★探險家",
-    "nameJp": "マジカル★エクスプローラー",
-    "nameEn": "Magical Explorer",
-    "site": "majieku.com",
+    "bahaId": 16333,
+    "sn": 53293,
+    "bahaTitle": "CLANNAD ～After Story～",
+    "sectionLabel": "特別篇",
+    "episodeCount": 1,
+    "candidates": []
+  },
+  {
+    "bahaId": 19935,
+    "sn": 112793,
+    "bahaTitle": "棄寶之島：遙與魔法鏡",
+    "nameJp": "ホッタラケの島：遙と魔法の鏡",
+    "nameEn": "",
+    "site": "mightymedia.com.tw",
+    "dateJP": {
+      "year": 2009,
+      "month": 8,
+      "day": 22
+    },
+    "dateTW": null,
+    "candidates": []
+  },
+  {
+    "bahaId": 32239,
+    "sn": 114266,
+    "bahaTitle": "電影 哆啦A夢 大雄的南海大冒險",
+    "nameJp": "映画ドラえもん のび太の南海大冒険",
+    "nameEn": "",
+    "site": "",
+    "dateJP": {
+      "year": 1998,
+      "month": 3,
+      "day": 7
+    },
+    "dateTW": null,
+    "candidates": []
+  },
+  {
+    "bahaId": 32243,
+    "sn": 114265,
+    "bahaTitle": "電影 哆啦A夢 大雄的發條城歷險記",
+    "nameJp": "映画ドラえもん のび太のねじ巻き都市冒険記",
+    "nameEn": "Doraemon: Nobita and the Spiral City",
+    "site": "",
+    "dateJP": {
+      "year": 1997,
+      "month": 3,
+      "day": 8
+    },
+    "dateTW": null,
+    "candidates": []
+  },
+  {
+    "bahaId": 32245,
+    "sn": 114264,
+    "bahaTitle": "電影 哆啦A夢 大雄與銀河超特快列車",
+    "nameJp": "映画ドラえもん のび太と銀河超特急",
+    "nameEn": "Doraemon: Nobita and the Galaxy Super-express",
+    "site": "",
+    "dateJP": {
+      "year": 1996,
+      "month": 3,
+      "day": 2
+    },
+    "dateTW": null,
+    "candidates": []
+  },
+  {
+    "bahaId": 32672,
+    "sn": 114261,
+    "bahaTitle": "電影 哆啦A夢 大雄的創世紀日記",
+    "nameJp": "映画ドラえもん のび太の創世日記",
+    "nameEn": "Doraemon: Nobita's Diary on the Creation of the World",
+    "site": "",
+    "dateJP": {
+      "year": 1995,
+      "month": 3,
+      "day": 4
+    },
+    "dateTW": null,
+    "candidates": []
+  },
+  {
+    "bahaId": 32676,
+    "sn": 53264,
+    "bahaTitle": "電影 哆啦A夢 大雄與日本的誕生",
+    "sectionLabel": "中文電影",
+    "episodeCount": 1,
+    "candidates": [
+      {
+        "aniListId": 3727,
+        "native": "ドラえもん のび太の恐竜",
+        "romaji": "Doraemon: Nobita no Kyouryuu",
+        "format": "MOVIE",
+        "episodes": 1
+      },
+      {
+        "aniListId": 2662,
+        "native": "のび太の宇宙開拓史",
+        "romaji": "Doraemon: Nobita no Uchuu Kaitakushi",
+        "format": "MOVIE",
+        "episodes": 1
+      },
+      {
+        "aniListId": 2671,
+        "native": "ドラえもん のび太の大魔境",
+        "romaji": "Doraemon: Nobita no Daimakyou",
+        "format": "MOVIE",
+        "episodes": 1
+      },
+      {
+        "aniListId": 2667,
+        "native": "ドラえもん のび太の海底鬼岩城",
+        "romaji": "Doraemon: Nobita no Kaitei Kiganjou",
+        "format": "MOVIE",
+        "episodes": 1
+      },
+      {
+        "aniListId": 2672,
+        "native": "ドラえもん のび太の魔界大冒険",
+        "romaji": "Doraemon: Nobita no Makai Daibouken",
+        "format": "MOVIE",
+        "episodes": 1
+      }
+    ]
+  },
+  {
+    "bahaId": 32677,
+    "sn": 114259,
+    "bahaTitle": "電影 哆啦A夢 大雄西遊記",
+    "nameJp": "映画ドラえもん のび太のパラレル西遊記",
+    "nameEn": "",
+    "site": "",
+    "dateJP": {
+      "year": 1988,
+      "month": 3,
+      "day": 12
+    },
+    "dateTW": null,
+    "candidates": []
+  },
+  {
+    "bahaId": 152891,
+    "sn": 114185,
+    "bahaTitle": "假面騎士 MY-TH",
+    "nameJp": "仮面ライダーマイス",
+    "nameEn": "Kamen Rider MY-TH",
+    "site": "kamen-rider-official.com",
     "dateJP": {
       "year": 2026,
+      "month": 9,
+      "day": 6
+    },
+    "dateTW": null,
+    "candidates": []
+  },
+  {
+    "bahaId": 155661,
+    "sn": 114252,
+    "bahaTitle": "夢想巨無霸",
+    "nameJp": "",
+    "nameEn": "JUMBO",
+    "site": "",
+    "dateJP": {
+      "year": 2025,
+      "month": 3,
+      "day": 31
+    },
+    "dateTW": {
+      "year": 2025,
       "month": 10,
       "day": 3
     },
-    "dateTW": {
-      "year": 2026,
-      "month": 10,
-      "day": 4
-    },
     "candidates": [
       {
-        "aniListId": 169581,
-        "native": "マジカル★エクスプローラー　エロゲの友人キャラに転生したけど、ゲーム知識使って自由に生きる",
-        "romaji": "Magical★Explorer: Eroge no Yuujin Chara ni Tensei Shitakedo, Game Chishiki Tsukatte Jiyuu ni Ikiru",
+        "aniListId": 7771,
+        "native": "小さなジャンボ",
+        "romaji": "Chiisana Jumbo",
         "startDate": {
-          "year": 2026,
+          "year": 1977,
           "month": 9,
-          "day": 27
+          "day": 10
         },
-        "format": "ONA"
+        "format": "MOVIE"
       }
     ]
+  },
+  {
+    "bahaId": 155662,
+    "sn": 114253,
+    "bahaTitle": "超汪特攻",
+    "nameJp": "",
+    "nameEn": "Charlie the Wonderdog",
+    "site": "",
+    "dateJP": {
+      "year": 2025,
+      "month": 10,
+      "day": 24
+    },
+    "dateTW": {
+      "year": 2026,
+      "month": 7,
+      "day": 24
+    },
+    "candidates": []
+  },
+  {
+    "bahaId": 155663,
+    "sn": 114254,
+    "bahaTitle": "最後的鯨曲歌手",
+    "nameJp": "",
+    "nameEn": "The Last Whale Singer",
+    "site": "",
+    "dateJP": {
+      "year": 2025,
+      "month": 9,
+      "day": 28
+    },
+    "dateTW": {
+      "year": 2026,
+      "month": 7,
+      "day": 24
+    },
+    "candidates": []
+  },
+  {
+    "bahaId": 155748,
+    "sn": 114257,
+    "bahaTitle": "KERORO 軍曹 第五季",
+    "nameJp": "ケロロ軍曹",
+    "nameEn": "Keroro Gunso（Sgt. Frog）",
+    "site": "",
+    "dateJP": {
+      "year": 2008,
+      "month": 4,
+      "day": 5
+    },
+    "dateTW": null,
+    "candidates": [
+      {
+        "aniListId": 516,
+        "native": "ケロロ軍曹",
+        "romaji": "Keroro Gunsou",
+        "startDate": {
+          "year": 2004,
+          "month": 4,
+          "day": 3
+        },
+        "format": "TV"
+      },
+      {
+        "aniListId": 216557,
+        "native": "ケロロ軍曹☆",
+        "romaji": "Keroro Gunsou☆",
+        "startDate": {
+          "year": 2026,
+          "month": 10,
+          "day": 3
+        },
+        "format": "TV"
+      },
+      {
+        "aniListId": 176636,
+        "native": "新劇場版 ケロロ軍曹 復活して速攻地球滅亡の危機であります！",
+        "romaji": "Shin Keroro Gunsou Movie: Fukkatsushite Sokkou Chikyuu Metsubou no Kiki de Arimasu!",
+        "startDate": {
+          "year": 2026,
+          "month": 6,
+          "day": 26
+        },
+        "format": "MOVIE"
+      },
+      {
+        "aniListId": 2407,
+        "native": "超劇場版 ケロロ軍曹",
+        "romaji": "Keroro Gunsou Movie 1",
+        "startDate": {
+          "year": 2006,
+          "month": 3,
+          "day": 11
+        },
+        "format": "MOVIE"
+      },
+      {
+        "aniListId": 5290,
+        "native": "超劇場版ケロロ軍曹3 ケロロ対ケロロ 天空大決戦であります！",
+        "romaji": "Keroro Gunsou Movie 3: Tenkuu Daikessen de Arimasu!",
+        "startDate": {
+          "year": 2008,
+          "month": 3,
+          "day": 1
+        },
+        "format": "MOVIE"
+      }
+    ]
+  },
+  {
+    "bahaId": 155857,
+    "sn": 114262,
+    "bahaTitle": "忍者亂太郎 第 30 季",
+    "nameJp": "にんたまらんたろう",
+    "nameEn": "",
+    "site": "nhk-character.com",
+    "dateJP": {
+      "year": 2022,
+      "month": 4,
+      "day": 4
+    },
+    "dateTW": null,
+    "candidates": []
   }
 ]
