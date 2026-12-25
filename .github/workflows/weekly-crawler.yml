@@ -56,54 +56,21 @@ jobs:
 
       - name: Install Python dependencies
         working-directory: ${{ env.CRAWLER_DIR }}
-        shell: python
-        run: |
-          import subprocess
-          result = subprocess.run(["uv", "sync", "--frozen"])
-          if result.returncode != 0:
-              subprocess.run(["uv", "sync"], check=True)
+        run: uv sync --frozen
 
       - name: Snapshot previous anime-mappings.json
-        shell: python
         env:
           RUNNER_TEMP: ${{ runner.temp }}
-        run: |
-          import os
-          import shutil
-          from pathlib import Path
-
-          src = Path(os.environ["OUTPUT_DB"])
-          dst = Path(os.environ["RUNNER_TEMP"]) / "anime-mappings-before.json"
-          if src.is_file():
-              shutil.copy2(src, dst)
-          else:
-              dst.write_text("{}", encoding="utf-8")
+        run: uv run --no-project python -c "import os, shutil; from pathlib import Path; src = Path(os.environ['OUTPUT_DB']); dst = Path(os.environ['RUNNER_TEMP']) / 'anime-mappings-before.json'; shutil.copy2(src, dst) if src.is_file() else dst.write_text('{}', encoding='utf-8')"
 
       - name: Run bahamut-crawler
         working-directory: ${{ env.CRAWLER_DIR }}
-        shell: python
         env:
           MODE: ${{ github.event.inputs.mode || 'latest' }}
           PAGES: ${{ github.event.inputs.pages || '10' }}
           TARGET_SN: ${{ github.event.inputs.sn || '' }}
           BAHAMUT_PROXY: ${{ secrets.BAHAMUT_PROXY }}
-        run: |
-          import os
-          import subprocess
-
-          mode = os.environ.get("MODE", "latest").strip()
-          pages = os.environ.get("PAGES", "10").strip()
-          target_sn = os.environ.get("TARGET_SN", "").strip()
-
-          cmd = ["uv", "run", "python", "main.py"]
-          if target_sn:
-              cmd.extend(["--sn", *target_sn.split(), "--base-source", "output"])
-          elif mode == "recent":
-              cmd.extend(["--mode", "recent", "--base-source", "output"])
-          else:
-              cmd.extend(["--mode", "latest", "--pages", pages, "--base-source", "output"])
-
-          subprocess.run(cmd, check=True)
+        run: uv run python -c "import os, subprocess, sys; mode=os.environ.get('MODE','latest').strip(); pages=os.environ.get('PAGES','10').strip(); sn=os.environ.get('TARGET_SN','').strip(); cmd=[sys.executable,'main.py']+(['--sn',*sn.split(),'--base-source','output'] if sn else ['--mode','recent','--base-source','output'] if mode=='recent' else ['--mode','latest','--pages',pages,'--base-source','output']); subprocess.run(cmd, check=True)"
 
       - name: Rebuild layered anime-mappings.json
         working-directory: ${{ env.CRAWLER_DIR }}
