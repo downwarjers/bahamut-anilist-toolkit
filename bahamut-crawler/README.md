@@ -40,3 +40,15 @@
 - `input_dir`: 輸入基底資料夾（預設 `data/input`）
 - `output_path` / `unmatched_path` / `state_path`: 集中輸出路徑（預設位於 `data/output/`）
 - `fetch_syoboi`: 是否從 MyAnimeList 頁面補齊 `mappings.syoboiTid`（預設 `true`，可用 `--skip-syoboi` 暫時跳過；已有快取者不會重複請求）
+
+## GitHub Actions Self-hosted Runner（跨平台、免容器）
+
+由於巴哈姆特動畫瘋前方的 Cloudflare 會對 GitHub 託管機房 IP（`ubuntu-latest`）觸發驗證挑戰（`cf-mitigated=challenge`），`weekly-crawler.yml` 已改為使用 `runs-on: self-hosted`，並將所有腳本步驟改寫為 Windows / macOS / Linux 通用寫法（`shell: python` 與 `runner.temp`），不需要安裝 Docker／WSL2。
+
+### 註冊與啟動步驟
+
+1. 確認目標主機已安裝 **Git** 與 **Python 3**（且可在 `PATH` 中呼叫 `python`）。
+2. 前往 GitHub Repository 的 **Settings → Actions → Runners → New self-hosted runner**。
+3. 選擇作業系統（Windows / macOS / Linux）並依畫面指令下載、解壓縮並執行 `./config` 註冊（Runner 待機僅佔用約 30～60 MB RAM、接近 0% CPU，不會影響一般使用或遊戲效能）。
+4. 啟動 Runner（可依需求註冊為系統背景服務，讓每週排程自動執行；若排程當下主機離線，GitHub 會將工作保留於佇列等待上線，最長 24 小時）。
+5. （可選）若未來改回雲端 runner 並自備住宅代理，可在 Repository Secrets 新增 `BAHAMUT_PROXY`，`BahamutClient` 會自動套用。
