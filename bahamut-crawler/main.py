@@ -7,7 +7,7 @@ from pathlib import Path
 from typing import Any
 
 from src.anilist_client import AniListClient
-from src.bahamut_client import BahamutClient
+from src.bahamut_client import BahamutClient, BahamutForbiddenError
 from src.episode_mapper import map_all_sections
 from src.mal_client import MalClient
 from src.matcher import match_baha_to_anilist
@@ -319,8 +319,15 @@ def run_crawler(args: argparse.Namespace) -> None:
 
         if mode == "latest":
             logger.info("Fetching homepage #blockAnimeNewArrive (new & re-released anime)...")
-            new_arrive_items = bahamut.fetch_new_arrive_items()
-            logger.info("Found %s items in homepage #blockAnimeNewArrive.", len(new_arrive_items))
+            try:
+                new_arrive_items = bahamut.fetch_new_arrive_items()
+                logger.info("Found %s items in homepage #blockAnimeNewArrive.", len(new_arrive_items))
+            except BahamutForbiddenError as exc:
+                logger.warning(
+                    "Homepage #blockAnimeNewArrive blocked (%s); continuing with animeList.php scan.",
+                    exc,
+                )
+                new_arrive_items = []
             for item in new_arrive_items:
                 if limit is not None and processed_count >= limit:
                     logger.info("Reached --limit %s during #blockAnimeNewArrive scan.", limit)

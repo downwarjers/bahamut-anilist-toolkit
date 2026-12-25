@@ -1,12 +1,14 @@
 from __future__ import annotations
 
 import logging
+import os
 import re
 import time
 from urllib.parse import parse_qs, urljoin, urlparse
 
-import requests
 from bs4 import BeautifulSoup
+from curl_cffi import requests as curl_requests
+from curl_cffi.requests.exceptions import RequestException
 
 from .models import AnimeListItem, BahaData, PageEpisodeItem, SeasonSection
 from .utils import extract_domain, parse_date_str
@@ -16,14 +18,59 @@ logger = logging.getLogger(__name__)
 BASE_ANI_URL = "https://ani.gamer.com.tw/"
 BASE_ACG_URL = "https://acg.gamer.com.tw/"
 
+IMPERSONATE_PROFILES: tuple[str, ...] = ("chrome", "safari")
+
 DEFAULT_HEADERS = {
-    "User-Agent": (
-        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
-        "AppleWebKit/537.36 (KHTML, like Gecko) "
-        "Chrome/131.0.0.0 Safari/537.36"
+    "Accept": (
+        "text/html,application/xhtml+xml,application/xml;q=0.9,"
+        "image/avif,image/webp,image/apng,*/*;q=0.8,"
+        "application/signed-exchange;v=b3;q=0.7"
     ),
     "Accept-Language": "zh-TW,zh;q=0.9,en;q=0.8",
+    "Upgrade-Insecure-Requests": "1",
+    "Sec-Fetch-Dest": "document",
+    "Sec-Fetch-Mode": "navigate",
+    "Sec-Fetch-Site": "none",
+    "Sec-Fetch-User": "?1",
 }
+
+
+class BahamutForbiddenError(RuntimeError):
+    """Raised when Bahamut returns HTTP 403 even after switching TLS fingerprint."""
+
+    def __init__(
+        self,
+        url: str,
+        *,
+        server: str = "",
+        cf_ray: str = "",
+        cf_mitigated: str = "",
+        body_snippet: str = "",
+    ) -> None:
+        self.url = url
+        self.status_code = 403
+        self.server = server
+        self.cf_ray = cf_ray
+        self.cf_mitigated = cf_mitigated
+        self.body_snippet = body_snippet
+
+        details = [f"status=403"]
+        if server:
+            details.append(f"server={server}")
+        if cf_ray:
+            details.append(f"cf-ray={cf_ray}")
+        if cf_mitigated:
+            details.append(f"cf-mitigated={cf_mitigated}")
+        if body_snippet:
+            details.append(f"body={body_snippet!r}")
+        super().__init__(f"Forbidden fetching {url} ({', '.join(details)})")
+
+
+def _extract_body_snippet(text: str, max_len: int = 200) -> str:
+    compact = re.sub(r"\s+", " ", (text or "")).strip()
+    if len(compact) > max_len:
+        return compact[:max_len] + "..."
+    return compact
 
 
 def extract_sn_from_href(href: str) -> int | None:
@@ -274,12 +321,40 @@ def parse_anime_list_html(html: str) -> tuple[list[AnimeListItem], int]:
 
 
 class BahamutClient:
-    def __init__(self, request_delay: float = 1.0, max_retries: int = 5) -> None:
+    def __init__(
+        self,
+        request_delay: float = 1.0,
+        max_retries: int = 5,
+        proxy: str | None = None,
+        impersonate_profiles: tuple[str, ...] = IMPERSONATE_PROFILES,
+    ) -> None:
         self.request_delay = request_delay
         self.max_retries = max_retries
-        self.session = requests.Session()
-        self.session.headers.update(DEFAULT_HEADERS)
+        raw_proxy = proxy if proxy is not None else os.getenv("BAHAMUT_PROXY", "")
+        self.proxy = raw_proxy.strip() or None
+        self.impersonate_profiles = impersonate_profiles or IMPERSONATE_PROFILES
+        self._profile_idx = 0
+        self.impersonate = self.impersonate_profiles[self._profile_idx]
+        self.session = self._build_session(self.impersonate)
         self._last_request_at = 0.0
+        if self.proxy:
+            logger.info("BahamutClient initialized with proxy enabled (impersonate=%s)", self.impersonate)
+
+    def _build_session(self, impersonate: str):
+        proxies = {"http": self.proxy, "https": self.proxy} if self.proxy else None
+        session = curl_requests.Session(impersonate=impersonate, proxies=proxies)
+        session.headers.update(DEFAULT_HEADERS)
+        return session
+
+    def _reset_session(self, impersonate: str) -> None:
+        close_fn = getattr(self.session, "close", None)
+        if callable(close_fn):
+            try:
+                close_fn()
+            except Exception:
+                pass
+        self.impersonate = impersonate
+        self.session = self._build_session(impersonate)
 
     def _get_with_url(self, url: str) -> tuple[str, str]:
         elapsed = time.monotonic() - self._last_request_at
@@ -287,19 +362,57 @@ class BahamutClient:
             time.sleep(self.request_delay - elapsed)
 
         last_err: Exception | None = None
+        forbidden_retries = 0
+        max_forbidden_retries = 1 if len(self.impersonate_profiles) > 1 else 0
+
         for attempt in range(self.max_retries):
             try:
                 self._last_request_at = time.monotonic()
                 resp = self.session.get(url, timeout=20, allow_redirects=True)
-                if resp.status_code in (429, 500, 502, 503, 504):
+                status = resp.status_code
+
+                if status == 403:
+                    headers = resp.headers or {}
+                    server = headers.get("server") or headers.get("Server") or ""
+                    cf_ray = headers.get("cf-ray") or headers.get("CF-Ray") or ""
+                    cf_mitigated = headers.get("cf-mitigated") or headers.get("CF-Mitigated") or ""
+                    snippet = _extract_body_snippet(getattr(resp, "text", ""))
+                    err = BahamutForbiddenError(
+                        url,
+                        server=server,
+                        cf_ray=cf_ray,
+                        cf_mitigated=cf_mitigated,
+                        body_snippet=snippet,
+                    )
+                    if forbidden_retries < max_forbidden_retries:
+                        forbidden_retries += 1
+                        self._profile_idx = (self._profile_idx + 1) % len(self.impersonate_profiles)
+                        next_profile = self.impersonate_profiles[self._profile_idx]
+                        logger.warning(
+                            "Bahamut HTTP 403 for %s (%s). Switching impersonate to %r and retrying once.",
+                            url,
+                            err,
+                            next_profile,
+                        )
+                        self._reset_session(next_profile)
+                        time.sleep(1.0)
+                        continue
+                    logger.error("Bahamut HTTP 403 persists for %s: %s", url, err)
+                    raise err
+
+                if status in (429, 500, 502, 503, 504):
                     delay = (2**attempt) * 2
-                    logger.warning("Bahamut HTTP %s for %s, retrying in %ss", resp.status_code, url, delay)
+                    logger.warning("Bahamut HTTP %s for %s, retrying in %ss", status, url, delay)
                     time.sleep(delay)
                     continue
+
                 resp.raise_for_status()
-                resp.encoding = resp.apparent_encoding or "utf-8"
-                return resp.text, resp.url
-            except requests.RequestException as exc:
+                if not getattr(resp, "encoding", None):
+                    resp.encoding = "utf-8"
+                return resp.text, str(resp.url)
+            except BahamutForbiddenError:
+                raise
+            except RequestException as exc:
                 last_err = exc
                 delay = (2**attempt) * 2
                 logger.warning("Bahamut request error (%s) for %s, retrying in %ss", exc, url, delay)
