@@ -1,5 +1,137 @@
 [
   {
+    "bahaId": 19935,
+    "sn": 112793,
+    "bahaTitle": "棄寶之島：遙與魔法鏡",
+    "nameJp": "ホッタラケの島：遙と魔法の鏡",
+    "nameEn": "",
+    "site": "mightymedia.com.tw",
+    "dateJP": {
+      "year": 2009,
+      "month": 8,
+      "day": 22
+    },
+    "dateTW": null,
+    "candidates": []
+  },
+  {
+    "bahaId": 32239,
+    "sn": 114266,
+    "bahaTitle": "電影 哆啦A夢 大雄的南海大冒險",
+    "nameJp": "映画ドラえもん のび太の南海大冒険",
+    "nameEn": "",
+    "site": "",
+    "dateJP": {
+      "year": 1998,
+      "month": 3,
+      "day": 7
+    },
+    "dateTW": null,
+    "candidates": []
+  },
+  {
+    "bahaId": 32243,
+    "sn": 114265,
+    "bahaTitle": "電影 哆啦A夢 大雄的發條城歷險記",
+    "nameJp": "映画ドラえもん のび太のねじ巻き都市冒険記",
+    "nameEn": "Doraemon: Nobita and the Spiral City",
+    "site": "",
+    "dateJP": {
+      "year": 1997,
+      "month": 3,
+      "day": 8
+    },
+    "dateTW": null,
+    "candidates": []
+  },
+  {
+    "bahaId": 32245,
+    "sn": 114264,
+    "bahaTitle": "電影 哆啦A夢 大雄與銀河超特快列車",
+    "nameJp": "映画ドラえもん のび太と銀河超特急",
+    "nameEn": "Doraemon: Nobita and the Galaxy Super-express",
+    "site": "",
+    "dateJP": {
+      "year": 1996,
+      "month": 3,
+      "day": 2
+    },
+    "dateTW": null,
+    "candidates": []
+  },
+  {
+    "bahaId": 32672,
+    "sn": 114261,
+    "bahaTitle": "電影 哆啦A夢 大雄的創世紀日記",
+    "nameJp": "映画ドラえもん のび太の創世日記",
+    "nameEn": "Doraemon: Nobita's Diary on the Creation of the World",
+    "site": "",
+    "dateJP": {
+      "year": 1995,
+      "month": 3,
+      "day": 4
+    },
+    "dateTW": null,
+    "candidates": []
+  },
+  {
+    "bahaId": 32677,
+    "sn": 114259,
+    "bahaTitle": "電影 哆啦A夢 大雄西遊記",
+    "nameJp": "映画ドラえもん のび太のパラレル西遊記",
+    "nameEn": "",
+    "site": "",
+    "dateJP": {
+      "year": 1988,
+      "month": 3,
+      "day": 12
+    },
+    "dateTW": null,
+    "candidates": []
+  },
+  {
+    "bahaId": 126514,
+    "sn": 113900,
+    "bahaTitle": "一拳超人(第三季)",
+    "nameJp": "ワンパンマン 第 3 期",
+    "nameEn": "ONE PUNCH MAN Season 3",
+    "site": "onepunchman-anime.net",
+    "dateJP": {
+      "year": 2025,
+      "month": 10,
+      "day": 5
+    },
+    "dateTW": {
+      "year": 2025,
+      "month": 10,
+      "day": 6
+    },
+    "candidates": [
+      {
+        "aniListId": 204747,
+        "native": "ワンパンマン 第3期第2クール",
+        "romaji": "One Punch Man 3 Part 2",
+        "startDate": {
+          "year": 2027,
+          "month": 1,
+          "day": 9
+        },
+        "format": "TV"
+      },
+      {
+        "aniListId": 153800,
+        "native": "ワンパンマン３",
+        "romaji": "One Punch Man 3",
+        "startDate": {
+          "year": 2025,
+          "month": 10,
+          "day": 12
+        },
+        "format": "TV"
+      }
+    ]
+  },
+  {
     "bahaId": 135738,
     "sn": 114208,
     "bahaTitle": "魔法★探險家",
@@ -29,5 +161,407 @@
         "format": "ONA"
       }
     ]
+  },
+  {
+    "bahaId": 145373,
+    "sn": 113822,
+    "bahaTitle": "卡片戰鬥!! 先導者 Divinez 第四季「DELUXE 決勝篇」",
+    "nameJp": "カードファイト!! ヴァンガード Divinez デラックス決勝編",
+    "nameEn": "",
+    "site": "anime.cf-vanguard.com",
+    "dateJP": null,
+    "dateTW": {
+      "year": 2025,
+      "month": 7,
+      "day": 11
+    },
+    "candidates": [
+      {
+        "aniListId": 191994,
+        "native": "カードファイト!! ヴァンガード Divinez デラックス決勝編",
+        "romaji": "Cardfight!! Vanguard: Divinez - Deluxe Kesshou-hen",
+        "startDate": {
+          "year": 2025,
+          "month": 7,
+          "day": 5
+        },
+        "format": "TV"
+      }
+    ]
+  },
+  {
+    "bahaId": 146140,
+    "sn": 113907,
+    "bahaTitle": "假面騎士 ZEZTZ",
+    "nameJp": "仮面ライダーゼッツ",
+    "nameEn": "KAMEN RIDER ZEZTZ",
+    "site": "kamen-rider-official.com",
+    "dateJP": {
+      "year": 2025,
+      "month": 9,
+      "day": 7
+    },
+    "dateTW": {
+      "year": 2025,
+      "month": 9,
+      "day": 8
+    },
+    "candidates": []
+  },
+  {
+    "bahaId": 147060,
+    "sn": 113869,
+    "bahaTitle": "鏈鋸人 總集篇",
+    "nameJp": "チェンソーマン 総集篇",
+    "nameEn": "Chainsaw Man – The Compilation",
+    "site": "chainsawman.dog",
+    "dateJP": {
+      "year": 2025,
+      "month": 9,
+      "day": 5
+    },
+    "dateTW": {
+      "year": 2025,
+      "month": 9,
+      "day": 5
+    },
+    "candidates": []
+  },
+  {
+    "bahaId": 147131,
+    "sn": 113871,
+    "bahaTitle": "勇者動畫系列 2",
+    "nameJp": "",
+    "nameEn": "Brave Animated Series 2",
+    "site": "facebook.com",
+    "dateJP": {
+      "year": 2025,
+      "month": 8,
+      "day": 23
+    },
+    "dateTW": null,
+    "candidates": []
+  },
+  {
+    "bahaId": 147240,
+    "sn": 113880,
+    "bahaTitle": "龍族II 悼亡者之瞳",
+    "nameJp": "龍族Ⅱ -The Mourner's Eyes-",
+    "nameEn": "",
+    "site": "ryuzoku-anime.com",
+    "dateJP": {
+      "year": 2025,
+      "month": 10,
+      "day": 8
+    },
+    "dateTW": {
+      "year": 2025,
+      "month": 10,
+      "day": 9
+    },
+    "candidates": [
+      {
+        "aniListId": 157692,
+        "native": "龙族 第二季",
+        "romaji": "Long Zu 2",
+        "startDate": {
+          "year": 2025,
+          "month": 7,
+          "day": 18
+        },
+        "format": "ONA"
+      }
+    ]
+  },
+  {
+    "bahaId": 150137,
+    "sn": 113998,
+    "bahaTitle": "人中之龍 Powered by 日本統一",
+    "nameJp": "龍が如くPowered by 日本統一",
+    "nameEn": "",
+    "site": "ryu-ga-gotoku.com",
+    "dateJP": {
+      "year": 2026,
+      "month": 2,
+      "day": 10
+    },
+    "dateTW": null,
+    "candidates": []
+  },
+  {
+    "bahaId": 150959,
+    "sn": 114111,
+    "bahaTitle": "超人力霸王狄奧",
+    "nameJp": "ウルトラマンテオ",
+    "nameEn": "ULTRAMAN TEO",
+    "site": "m-78.jp",
+    "dateJP": {
+      "year": 2026,
+      "month": 7,
+      "day": 4
+    },
+    "dateTW": {
+      "year": 2026,
+      "month": 7,
+      "day": 5
+    },
+    "candidates": []
+  },
+  {
+    "bahaId": 151152,
+    "sn": 114067,
+    "bahaTitle": "獨立日記",
+    "nameJp": "",
+    "nameEn": "Independence Diary",
+    "site": "",
+    "dateJP": {
+      "year": 2025,
+      "month": 9,
+      "day": 25
+    },
+    "dateTW": null,
+    "candidates": []
+  },
+  {
+    "bahaId": 152101,
+    "sn": 114087,
+    "bahaTitle": "鬼滅之刃 柱訓練 開幕篇",
+    "nameJp": "鬼滅の刃 柱稽古 開幕編",
+    "nameEn": "",
+    "site": "",
+    "dateJP": {
+      "year": 2025,
+      "month": 7,
+      "day": 16
+    },
+    "dateTW": null,
+    "candidates": []
+  },
+  {
+    "bahaId": 152102,
+    "sn": 114088,
+    "bahaTitle": "鬼滅之刃 柱訓練 柱集結篇",
+    "nameJp": "鬼滅の刃 柱稽古 柱結集編",
+    "nameEn": "",
+    "site": "",
+    "dateJP": {
+      "year": 2025,
+      "month": 7,
+      "day": 17
+    },
+    "dateTW": null,
+    "candidates": []
+  },
+  {
+    "bahaId": 152891,
+    "sn": 114185,
+    "bahaTitle": "假面騎士 MY-TH",
+    "nameJp": "仮面ライダーマイス",
+    "nameEn": "Kamen Rider MY-TH",
+    "site": "kamen-rider-official.com",
+    "dateJP": {
+      "year": 2026,
+      "month": 9,
+      "day": 6
+    },
+    "dateTW": null,
+    "candidates": []
+  },
+  {
+    "bahaId": 153770,
+    "sn": 114158,
+    "bahaTitle": "好好相處吧",
+    "nameJp": "",
+    "nameEn": "Let's Get Along!",
+    "site": "",
+    "dateJP": {
+      "year": 2026,
+      "month": 5,
+      "day": 1
+    },
+    "dateTW": null,
+    "candidates": []
+  },
+  {
+    "bahaId": 155020,
+    "sn": 114235,
+    "bahaTitle": "羅溫的男人",
+    "nameJp": "",
+    "nameEn": "Seeing Double",
+    "site": "",
+    "dateJP": {
+      "year": 2026,
+      "month": 5,
+      "day": 15
+    },
+    "dateTW": null,
+    "candidates": [
+      {
+        "aniListId": 217026,
+        "native": "라온의 남자",
+        "romaji": "Ra-On-ui Namja",
+        "startDate": {
+          "year": 2026,
+          "month": 7,
+          "day": null
+        },
+        "format": "OVA"
+      }
+    ]
+  },
+  {
+    "bahaId": 155661,
+    "sn": 114252,
+    "bahaTitle": "夢想巨無霸",
+    "nameJp": "",
+    "nameEn": "JUMBO",
+    "site": "",
+    "dateJP": {
+      "year": 2025,
+      "month": 3,
+      "day": 31
+    },
+    "dateTW": {
+      "year": 2025,
+      "month": 10,
+      "day": 3
+    },
+    "candidates": [
+      {
+        "aniListId": 7771,
+        "native": "小さなジャンボ",
+        "romaji": "Chiisana Jumbo",
+        "startDate": {
+          "year": 1977,
+          "month": 9,
+          "day": 10
+        },
+        "format": "MOVIE"
+      }
+    ]
+  },
+  {
+    "bahaId": 155662,
+    "sn": 114253,
+    "bahaTitle": "超汪特攻",
+    "nameJp": "",
+    "nameEn": "Charlie the Wonderdog",
+    "site": "",
+    "dateJP": {
+      "year": 2025,
+      "month": 10,
+      "day": 24
+    },
+    "dateTW": {
+      "year": 2026,
+      "month": 7,
+      "day": 24
+    },
+    "candidates": []
+  },
+  {
+    "bahaId": 155663,
+    "sn": 114254,
+    "bahaTitle": "最後的鯨曲歌手",
+    "nameJp": "",
+    "nameEn": "The Last Whale Singer",
+    "site": "",
+    "dateJP": {
+      "year": 2025,
+      "month": 9,
+      "day": 28
+    },
+    "dateTW": {
+      "year": 2026,
+      "month": 7,
+      "day": 24
+    },
+    "candidates": []
+  },
+  {
+    "bahaId": 155748,
+    "sn": 114257,
+    "bahaTitle": "KERORO 軍曹 第五季",
+    "nameJp": "ケロロ軍曹",
+    "nameEn": "Keroro Gunso（Sgt. Frog）",
+    "site": "",
+    "dateJP": {
+      "year": 2008,
+      "month": 4,
+      "day": 5
+    },
+    "dateTW": null,
+    "candidates": [
+      {
+        "aniListId": 516,
+        "native": "ケロロ軍曹",
+        "romaji": "Keroro Gunsou",
+        "startDate": {
+          "year": 2004,
+          "month": 4,
+          "day": 3
+        },
+        "format": "TV"
+      },
+      {
+        "aniListId": 216557,
+        "native": "ケロロ軍曹☆",
+        "romaji": "Keroro Gunsou☆",
+        "startDate": {
+          "year": 2026,
+          "month": 10,
+          "day": 3
+        },
+        "format": "TV"
+      },
+      {
+        "aniListId": 176636,
+        "native": "新劇場版 ケロロ軍曹 復活して速攻地球滅亡の危機であります！",
+        "romaji": "Shin Keroro Gunsou Movie: Fukkatsushite Sokkou Chikyuu Metsubou no Kiki de Arimasu!",
+        "startDate": {
+          "year": 2026,
+          "month": 6,
+          "day": 26
+        },
+        "format": "MOVIE"
+      },
+      {
+        "aniListId": 2407,
+        "native": "超劇場版 ケロロ軍曹",
+        "romaji": "Keroro Gunsou Movie 1",
+        "startDate": {
+          "year": 2006,
+          "month": 3,
+          "day": 11
+        },
+        "format": "MOVIE"
+      },
+      {
+        "aniListId": 5290,
+        "native": "超劇場版ケロロ軍曹3 ケロロ対ケロロ 天空大決戦であります！",
+        "romaji": "Keroro Gunsou Movie 3: Tenkuu Daikessen de Arimasu!",
+        "startDate": {
+          "year": 2008,
+          "month": 3,
+          "day": 1
+        },
+        "format": "MOVIE"
+      }
+    ]
+  },
+  {
+    "bahaId": 155857,
+    "sn": 114262,
+    "bahaTitle": "忍者亂太郎 第 30 季",
+    "nameJp": "にんたまらんたろう",
+    "nameEn": "",
+    "site": "nhk-character.com",
+    "dateJP": {
+      "year": 2022,
+      "month": 4,
+      "day": 4
+    },
+    "dateTW": null,
+    "candidates": []
   }
 ]
