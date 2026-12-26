@@ -172,6 +172,10 @@ export class MappingRepository implements MappingStorePort {
     this.storage.delete(CONSTANTS.KEYS.MAPPING_DB_FETCHED_AT);
   }
 
+  clearLocalDb(): void {
+    this.storage.delete(CONSTANTS.KEYS.LOCAL_MAPPING_DB);
+  }
+
   getEntry(aniListId: number): { entry: MappingEntry; source: MappingSourceType } | null {
     const key = String(aniListId);
     const local = this.getLocalDb();

@@ -155,4 +155,17 @@ describe('MappingRepository & Valibot schemas', () => {
     await repoWithHttp.fetchRemoteDb(true);
     expect(http.requests[0]?.url).toBe(CONSTANTS.DEFAULTS.MAPPING_DB_URL);
   });
+
+  it('clears local mapping DB without affecting remote cache', () => {
+    repo.upsertEntry(sampleRemoteEntry);
+    storage.set(CONSTANTS.KEYS.MAPPING_DB_REMOTE_CACHE, { '16498': sampleRemoteEntry });
+    expect(repo.getDbStatus().localCount).toBe(1);
+    expect(repo.getDbStatus().remoteCount).toBe(1);
+
+    repo.clearLocalDb();
+
+    expect(repo.getLocalDb()).toEqual({});
+    expect(repo.getDbStatus().localCount).toBe(0);
+    expect(repo.getDbStatus().remoteCount).toBe(1);
+  });
 });

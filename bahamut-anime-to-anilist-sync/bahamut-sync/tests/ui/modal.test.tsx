@@ -149,4 +149,40 @@ describe('Preact UI: NavbarTrigger & Modal', () => {
       CONSTANTS.DEFAULTS.MAPPING_DB_URL,
     );
   });
+
+  it('renders clear local DB button before clear remote cache and clears local DB on click', () => {
+    container.repo.upsertEntry({
+      aniListId: 16498,
+      title: { native: '進撃の巨人', romaji: 'Shingeki no Kyojin' },
+      type: 'TV',
+      mappings: {},
+      sources: { baha: { bahaId: 953, episodes: { '1': 11590 } } },
+    });
+    container.ui.openModal('settings');
+
+    render(
+      <AppContext.Provider value={container}>
+        <Modal />
+      </AppContext.Provider>,
+    );
+
+    const clearLocalBtn = document.getElementById('btn-clear-local-db')!;
+    const clearRemoteBtn = document.getElementById('btn-clear-remote-cache')!;
+    expect(clearLocalBtn).toBeTruthy();
+    expect(clearRemoteBtn).toBeTruthy();
+    expect(
+      clearLocalBtn.compareDocumentPosition(clearRemoteBtn) & Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy();
+    expect(document.getElementById('mapping-db-status-text')?.textContent).toContain(
+      '本地紀錄：1 筆',
+    );
+
+    fireEvent.click(clearLocalBtn);
+
+    expect(container.repo.getDbStatus().localCount).toBe(0);
+    expect(document.getElementById('mapping-db-status-text')?.textContent).toContain(
+      '本地紀錄：0 筆',
+    );
+    expect(container.ui.toastMessage.value).toBe('🧹 已清除本地對照表');
+  });
 });

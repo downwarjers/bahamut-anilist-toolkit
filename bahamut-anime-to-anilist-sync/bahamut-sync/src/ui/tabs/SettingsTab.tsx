@@ -517,6 +517,17 @@ export function SettingsTab() {
             複製本地 JSON
           </button>
           <button
+            id="btn-clear-local-db"
+            class="al-btn al-btn-outline al-btn-sm"
+            onClick={() => {
+              repo.clearLocalDb();
+              setDbStatus(repo.getDbStatus());
+              ui.showToast('🧹 已清除本地對照表');
+            }}
+          >
+            清除本地對照表
+          </button>
+          <button
             id="btn-clear-remote-cache"
             class="al-btn al-btn-outline al-btn-sm"
             onClick={() => {

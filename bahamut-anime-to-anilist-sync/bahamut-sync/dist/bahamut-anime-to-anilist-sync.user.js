@@ -1846,6 +1846,9 @@
       this.storage.delete(CONSTANTS.KEYS.MAPPING_DB_REMOTE_CACHE);
       this.storage.delete(CONSTANTS.KEYS.MAPPING_DB_FETCHED_AT);
     }
+    clearLocalDb() {
+      this.storage.delete(CONSTANTS.KEYS.LOCAL_MAPPING_DB);
+    }
     getEntry(aniListId) {
       const key = String(aniListId);
       const local = this.getLocalDb();
@@ -5989,6 +5992,19 @@
                 ui.showToast("📋 已複製本地 anime-mappings.json");
               },
               children: "複製本地 JSON"
+            }
+          ),
+          /* @__PURE__ */ u$2(
+            "button",
+            {
+              id: "btn-clear-local-db",
+              class: "al-btn al-btn-outline al-btn-sm",
+              onClick: () => {
+                repo.clearLocalDb();
+                setDbStatus(repo.getDbStatus());
+                ui.showToast("🧹 已清除本地對照表");
+              },
+              children: "清除本地對照表"
             }
           ),
           /* @__PURE__ */ u$2(
